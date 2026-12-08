@@ -3,10 +3,12 @@ name: Supabase Keepalive
 on:
   schedule:
     - cron: '0 */6 * * *'  # a cada 6h (Supabase free pausa se achar pouca atividade)
+    - cron: '0 12 1 * *'   # dia 1 de cada mês: commit pro GitHub não desativar o workflow (60 dias sem atividade)
   workflow_dispatch:       # permite rodar manualmente também
 
 jobs:
   ping:
+    if: github.event.schedule != '0 12 1 * *'
     runs-on: ubuntu-latest
     steps:
       - name: Ping keepalive
@@ -35,3 +37,21 @@ jobs:
             -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
             -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY") || { echo "Keepalive falhou na leitura"; exit 1; }
           echo "Leitura: $BODY"
+
+  # GitHub desativa workflows agendados após 60 dias sem commits no repo.
+  # Uma vez por mês fazemos um commit mínimo (atualiza .github/keepalive.txt) pra manter o repo "ativo".
+  repo-activity:
+    if: github.event.schedule == '0 12 1 * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit de atividade
+        run: |
+          date -u +%Y-%m-%dT%H:%M:%SZ > .github/keepalive.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/keepalive.txt
+          git commit -m "chore: keepalive do repositório [skip ci]"
+          git push
