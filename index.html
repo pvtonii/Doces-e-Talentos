@@ -501,6 +501,8 @@ input, textarea, select, [contenteditable="true"], .orcamento-text {
 }
 .form-textarea { resize: vertical; min-height: 80px; }
 .form-row-2    { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-row-2 > * { min-width: 0; } /* campo de data não vaza no iPhone */
+.form-row-2 input[type="date"] { min-width: 0; max-width: 100%; }
 .form-hint     { font-size: 0.75rem; color: var(--text3); margin-top: 4px; font-style: italic; }
 
 /* ══════════════════════════════════════════
@@ -777,7 +779,7 @@ input, textarea, select, [contenteditable="true"], .orcamento-text {
   font-size: 0.85rem;
   background: var(--surface);
   font-weight: 600;
-  color: var(--text1);
+  color: var(--text);
 }
 .pedido-item-row .pir-margem {
   grid-column: 1 / -1;
@@ -916,7 +918,7 @@ input, textarea, select, [contenteditable="true"], .orcamento-text {
   font-size: 0.85rem;
   background: var(--surface);
   font-weight: 600;
-  color: var(--text1);
+  color: var(--text);
 }
 
 /* ══════════════════════════════════════════
@@ -1018,7 +1020,7 @@ input, textarea, select, [contenteditable="true"], .orcamento-text {
 
     <!-- Stats grid -->
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="stat-label">Entradas</div><div class="stat-value" id="dash-entradas">R$ 0</div><div class="stat-sub">pedidos pagos</div></div>
+      <div class="stat-card"><div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="stat-label">Entradas</div><div class="stat-value" id="dash-entradas">R$ 0,00</div><div class="stat-sub">pedidos pagos</div></div>
       <div class="stat-card"><div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div class="stat-label">Pedidos</div><div class="stat-value" id="dash-pedidos-count">0</div><div class="stat-sub" id="dash-pedidos-sub">no período</div></div>
       <div class="stat-card"><div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="stat-label">Orçamentos</div><div class="stat-value" id="dash-orcamentos">0</div><div class="stat-sub">em aberto</div></div>
       <div class="stat-card"><div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="stat-label">Estoque</div><div class="stat-value" id="dash-estoque-critico">0</div><div class="stat-sub">itens críticos</div></div>
@@ -1040,8 +1042,8 @@ input, textarea, select, [contenteditable="true"], .orcamento-text {
         <span style="font-size:1.1rem;font-weight:700;color:var(--green)" id="dash-lucro">R$ 0,00</span>
       </div>
       <div id="dash-margem-box" style="margin-top:12px;background:var(--green-light);border-radius:var(--radius);padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:12px;font-weight:700;color:var(--green)">Margem Bruta</span>
-        <span style="font-size:1.1rem;font-weight:700;color:var(--green)" id="dash-margem">0%</span>
+        <span style="font-size:12px;font-weight:700;color:var(--green);white-space:nowrap">Margem Bruta</span>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--green);white-space:nowrap" id="dash-margem">0%</span>
       </div>
     </div>
 
@@ -1172,8 +1174,8 @@ input, textarea, select, [contenteditable="true"], .orcamento-text {
   <!-- MERCADO -->
   <div id="page-mercado" class="section-page">
     <div class="page-header">
-      <div><div class="page-title">Mercado</div><div class="page-subtitle">O que precisa comprar</div></div>
-      <button class="btn btn-secondary btn-sm" onclick="gerarListaMercado()">🔄 Atualizar</button>
+      <div><div class="page-title">Mercado</div><div class="page-subtitle">Entregas de hoje em diante</div></div>
+      <button class="btn btn-secondary btn-sm" onclick="gerarListaMercado(); toast('Lista atualizada!')">🔄 Atualizar</button>
     </div>
     <div class="card">
       <div class="card-title">🛒 Pedidos efetuados</div>
@@ -1527,13 +1529,13 @@ input, textarea, select, [contenteditable="true"], .orcamento-text {
       
       <!-- PRODUCAO NECESSARIA -->
       <div id="ped-producao-box" style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:12px;display:none">
-        <div class="section-label" style="margin-bottom:8px">Producao Necessaria</div>
+        <div class="section-label" style="margin-bottom:8px">Produção Necessária</div>
         <div id="ped-producao-info" style="font-size:0.85rem;color:var(--text2)"></div>
       </div>
       
       <!-- INGREDIENTES NECESSARIOS -->
       <div id="ped-ingredientes-box" style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:12px;display:none">
-        <div class="section-label" style="margin-bottom:8px">Ingredientes Necessarios</div>
+        <div class="section-label" style="margin-bottom:8px">Ingredientes Necessários</div>
         <div id="ped-ingredientes-lista" style="font-size:0.85rem;color:var(--text2);max-height:200px;overflow-y:auto"></div>
       </div>
 
@@ -1584,7 +1586,7 @@ input, textarea, select, [contenteditable="true"], .orcamento-text {
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-header">
-      <div class="modal-title">Adicionar ao Estoque</div>
+      <div class="modal-title" id="est-modal-title">Adicionar ao Estoque</div>
       <button class="btn btn-ghost btn-icon" onclick="fecharModal('modal-estoque')">✕</button>
     </div>
     <div class="modal-body">
@@ -1706,7 +1708,7 @@ input, textarea, select, [contenteditable="true"], .orcamento-text {
 //  VERSÃO DO APP
 //  Atualizada manualmente a cada entrega.
 // ════════════════════════════════════════════════════════
-const APP_VERSION = { numero: '21', data: '21 de julho de 2026' };
+const APP_VERSION = { numero: '22', data: '25 de dezembro de 2026' };
 
 // ════════════════════════════════════════════════════════
 //  PARTE 6 — DADOS INICIAIS (96 ingredientes + 43 insumos)
@@ -1877,11 +1879,21 @@ function sbHeaders(extra) {
 async function sbFetch(path, opts) {
   if (!SUPA_URL) throw new Error('Supabase não configurado');
   const res = await fetch(SUPA_URL + '/rest/v1/' + path, Object.assign({ headers: sbHeaders() }, opts));
-  const json = res.status === 204 ? null : await res.json();
+  const json = res.status === 204 ? null : await res.json().catch(() => null);
   if (!res.ok) throw new Error((json && (json.message || json.hint || JSON.stringify(json))) || res.statusText);
   return json;
 }
-async function sbSelect(table, qs)       { return sbFetch(table + '?' + (qs||''), { method: 'GET' }); }
+// O Supabase devolve no máximo 1000 linhas por chamada — busca página a página
+async function sbSelect(table, qs) {
+  const LIMITE = 1000;
+  let tudo = [];
+  for (;;) {
+    const pag = await sbFetch(table + '?' + (qs ? qs + '&' : '') + `limit=${LIMITE}&offset=${tudo.length}`, { method: 'GET' });
+    if (!Array.isArray(pag)) throw new Error('Resposta inválida do servidor');
+    tudo = tudo.concat(pag);
+    if (pag.length < LIMITE) return tudo;
+  }
+}
 async function sbInsert(table, body)     { return sbFetch(table, { method: 'POST', body: JSON.stringify(body) }); }
 async function sbUpdate(table, qs, body) { return sbFetch(table + '?' + qs, { method: 'PATCH', body: JSON.stringify(body) }); }
 async function sbDelete(table, qs)       { return sbFetch(table + '?' + qs, { method: 'DELETE', headers: sbHeaders({'Prefer':'return=minimal'}) }); }
@@ -1910,13 +1922,22 @@ const DRAWER_PAGES = ['ingredientes', 'insumos', 'estoque', 'mercado', 'clientes
 const SUPA_URL_KEY = 'doceria_supa_url';
 const SUPA_KEY_KEY = 'doceria_supa_key';
 
-async function initSupabase() {
-  const url = localStorage.getItem(SUPA_URL_KEY);
-  const key = localStorage.getItem(SUPA_KEY_KEY);
-  if (!url || !key) { setSupabaseStatus(false); return; }
-  SUPA_URL = url.replace(/\/+$/, '');
-  SUPA_KEY = key;
-  setSupabaseStatus(false, true);
+// Sem URL/key salvas = modo local (dados só neste aparelho)
+function modoLocal() {
+  return !localStorage.getItem(SUPA_URL_KEY) || !localStorage.getItem(SUPA_KEY_KEY);
+}
+
+let _conectando = null; // evita duas conexões simultâneas
+function initSupabase() {
+  if (!_conectando) _conectando = _conectarSupabase().finally(() => { _conectando = null; });
+  return _conectando;
+}
+
+async function _conectarSupabase() {
+  if (modoLocal()) { setSupabaseStatus(false); return; }
+  SUPA_URL = localStorage.getItem(SUPA_URL_KEY).replace(/\/+$/, '');
+  SUPA_KEY = localStorage.getItem(SUPA_KEY_KEY);
+  setSupabaseStatus(false);
   // Testa conexão antes de marcar como conectado
   try {
     const res = await fetch(SUPA_URL + '/rest/v1/ingredientes?select=count&limit=1', { headers: sbHeaders() });
@@ -1924,13 +1945,20 @@ async function initSupabase() {
   } catch(e) {
     supabase = null; SUPA_URL = ''; SUPA_KEY = '';
     setSupabaseStatus(false);
-    toast('Erro ao conectar: ' + e.message, 'error');
+    toast('Sem conexão com o banco (' + e.message + '). Mostrando os últimos dados salvos.', 'error');
     return;
   }
   // Conexão OK!
   supabase = 'ok';
   setSupabaseStatus(true);
-  carregarTudo(); // sem await — erro em tabela individual não derruba o app
+  await carregarTudo();
+}
+
+// Garante que dá pra gravar: modo local grava no aparelho; com Supabase, exige conexão.
+async function garantirConexao() {
+  if (modoLocal()) return true;
+  if (!supabase || _conectando) await initSupabase();
+  return !!supabase;
 }
 
 function iniciarRealtime() {
@@ -1959,10 +1987,59 @@ function localSave(key, data) {
   localStorage.setItem('doceria_' + key, JSON.stringify(data));
 }
 
+// 'local_db' = dados do modo sem Supabase · 'cache_db' = cópia do banco pra abrir offline
+let _falhaCarga = false; // se alguma tabela falhou, não sobrescreve a cópia boa
+function salvarCopiaLocal() {
+  const local = modoLocal();
+  if (!local && (!supabase || _falhaCarga)) return;
+  try { localSave(local ? 'local_db' : 'cache_db', DB); }
+  catch(e) { if (local) toast('Sem espaço para salvar neste aparelho!', 'error'); }
+}
+
+function carregarCopiaLocal() {
+  const local = modoLocal();
+  const copia = localLoad(local ? 'local_db' : 'cache_db');
+  if (copia && Array.isArray(copia.ingredientes)) {
+    Object.assign(DB, copia);
+  } else {
+    ['receitas','pedidos','estoque','clientes'].forEach(k => { DB[k] = []; });
+    DB.ingredientes = local ? INGREDIENTES_INICIAIS.map(i => ({ ...i, historico_precos: [] })) : [];
+    DB.insumos      = local ? INSUMOS_INICIAIS.map(i => ({ ...i, historico_precos: [] })) : [];
+    DB.categorias   = { ing: [...CAT_ING_DEFAULT], ins: [...CAT_INS_DEFAULT], rec: [...CAT_REC_DEFAULT] };
+  }
+  renderTudo();
+}
+
+function renderTudo() {
+  renderCatManager();
+  renderIngChips(); renderInsChips(); renderRecChips();
+  filtrarIngredientes(); filtrarInsumos();
+  renderReceitas(); atualizarPedidosUI(); renderEstoque();
+  filtrarClientes(); atualizarDatalistClientes();
+  atualizarDashboard();
+}
+
+// Data local em AAAA-MM-DD (toISOString usa UTC e vira o dia às 20h/21h no Brasil)
+function hojeISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// Dinheiro no formato brasileiro: 1234.5 → 1.234,50
+function brl(n, casas = 2) {
+  return (Number(n) || 0).toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+}
+
+// Escapa texto digitado antes de colocar no HTML
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
 // ──────────────────────────────────────────
 //  CARREGAR TUDO
 // ──────────────────────────────────────────
 async function carregarTudo() {
+  _falhaCarga = false;
   // ETAPA 1 — Carregar primeiro o que é DEPENDÊNCIA (categorias, ingredientes, insumos).
   // Receitas/pedidos/estoque PRECISAM desses dados pra renderizar custos corretamente.
   // Se rodasse tudo em paralelo, podia haver race condition: receitas renderizar antes
@@ -1983,16 +2060,15 @@ async function carregarTudo() {
 
   // ETAPA 3 — Re-renderiza receitas e pedidos para garantir que pegam
   // valores atualizados de ingredientes/insumos (defesa em profundidade)
-  renderReceitas();
-  renderPedidos();
-  atualizarDashboard();
+  renderTudo();
   verificarEstoqueCritico();
+  salvarCopiaLocal();
 }
 
 async function carregarIngredientes() {
   if (!supabase) { toast('Conecte ao Supabase para carregar ingredientes.', 'warning'); return; }
   let data;
-  try { data = await sbSelect('ingredientes', 'order=nome.asc'); } catch(e) { toast('Erro ao carregar ingredientes: ' + e.message, 'error'); return; }
+  try { data = await sbSelect('ingredientes', 'order=nome.asc,id.asc'); } catch(e) { _falhaCarga = true; toast('Erro ao carregar ingredientes: ' + e.message, 'error'); return; }
   if (data.length === 0) {
     toast('Importando ingredientes iniciais...', 'success');
     await popularIngredientesDefault();
@@ -2013,7 +2089,7 @@ async function popularIngredientesDefault() {
     const payload = lote.map(({ id, ...rest }) => rest); // remove id local, deixa Supabase gerar uuid
     try { await sbInsert('ingredientes', payload); } catch(e) { toast('Erro ao importar ingredientes: ' + e.message, 'error'); return; }
   }
-  const data = await sbSelect('ingredientes', 'order=nome.asc').catch(()=>null);
+  const data = await sbSelect('ingredientes', 'order=nome.asc,id.asc').catch(()=>null);
   DB.ingredientes = data || [];
   toast(`${DB.ingredientes.length} ingredientes importados!`, 'success');
 }
@@ -2021,7 +2097,7 @@ async function popularIngredientesDefault() {
 async function carregarInsumos() {
   if (!supabase) { toast('Conecte ao Supabase para carregar insumos.', 'warning'); return; }
   let data;
-  try { data = await sbSelect('insumos', 'order=nome.asc'); } catch(e) { toast('Erro ao carregar insumos: ' + e.message, 'error'); return; }
+  try { data = await sbSelect('insumos', 'order=nome.asc,id.asc'); } catch(e) { _falhaCarga = true; toast('Erro ao carregar insumos: ' + e.message, 'error'); return; }
   if (data.length === 0) {
     toast('Importando insumos iniciais...', 'success');
     await popularInsumosDefault();
@@ -2035,7 +2111,7 @@ async function carregarInsumos() {
 async function popularInsumosDefault() {
   const payload = INSUMOS_INICIAIS.map(({ id, ...rest }) => rest);
   try { await sbInsert('insumos', payload); } catch(e) { toast('Erro ao importar insumos: ' + e.message, 'error'); return; }
-  const data = await sbSelect('insumos', 'order=nome.asc').catch(()=>null);
+  const data = await sbSelect('insumos', 'order=nome.asc,id.asc').catch(()=>null);
   DB.insumos = data || [];
   toast(`${DB.insumos.length} insumos importados!`, 'success');
 }
@@ -2043,7 +2119,7 @@ async function popularInsumosDefault() {
 async function carregarReceitas() {
   if (!supabase) return;
   let data;
-  try { data = await sbSelect('receitas', 'order=nome.asc'); } catch(e) { toast('Erro ao carregar receitas: ' + e.message, 'error'); return; }
+  try { data = await sbSelect('receitas', 'order=nome.asc,id.asc'); } catch(e) { _falhaCarga = true; toast('Erro ao carregar receitas: ' + e.message, 'error'); return; }
   DB.receitas = data;
   renderReceitas();
 }
@@ -2051,15 +2127,15 @@ async function carregarReceitas() {
 async function carregarPedidos() {
   if (!supabase) return;
   let data;
-  try { data = await sbSelect('pedidos', 'order=created_at.desc'); } catch(e) { toast('Erro ao carregar pedidos: ' + e.message, 'error'); return; }
+  try { data = await sbSelect('pedidos', 'order=created_at.desc,id.asc'); } catch(e) { _falhaCarga = true; toast('Erro ao carregar pedidos: ' + e.message, 'error'); return; }
   DB.pedidos = data || [];
-  renderPedidos();
+  filtrarPedidos();
 }
 
 async function carregarEstoque() {
   if (!supabase) return;
   let data;
-  try { data = await sbSelect('estoque'); } catch(e) { toast('Erro ao carregar estoque: ' + e.message, 'error'); return; }
+  try { data = await sbSelect('estoque', 'order=id.asc'); } catch(e) { _falhaCarga = true; toast('Erro ao carregar estoque: ' + e.message, 'error'); return; }
   DB.estoque = data;
   renderEstoque();
 }
@@ -2067,7 +2143,7 @@ async function carregarEstoque() {
 async function carregarClientes() {
   if (!supabase) return;
   let data;
-  try { data = await sbSelect('clientes', 'order=nome.asc'); } catch(e) { toast('Erro ao carregar clientes: ' + e.message, 'error'); return; }
+  try { data = await sbSelect('clientes', 'order=nome.asc,id.asc'); } catch(e) { _falhaCarga = true; toast('Erro ao carregar clientes: ' + e.message, 'error'); return; }
   DB.clientes = data;
   atualizarDatalistClientes();
   renderClientes();
@@ -2099,19 +2175,22 @@ function navigate(page) {
 
   // Ações ao entrar na página
   if (page === 'mercado') gerarListaMercado();
-  if (page === 'receitas')     renderRecChips();
+  if (page === 'dashboard')    atualizarDashboard();
+  if (page === 'pedidos')      atualizarPedidosUI();
+  if (page === 'estoque')      renderEstoque();
+  if (page === 'receitas')     { renderRecChips(); renderReceitas(); }
   if (page === 'ingredientes') renderIngChips();
   if (page === 'insumos')      renderInsChips();
-  if (page === 'clientes')     renderClientes();
+  if (page === 'clientes')     filtrarClientes();
+  DRAWER_PAGES.forEach(p => {
+    const el = document.getElementById('drawer-' + p);
+    if (el) el.classList.toggle('active', p === page);
+  });
 }
 
 function navigateDrawer(page) {
   fecharDrawer();
   navigate(page);
-  DRAWER_PAGES.forEach(p => {
-    const el = document.getElementById('drawer-' + p);
-    if (el) el.classList.toggle('active', p === page);
-  });
 }
 
 function toggleDrawer() {
@@ -2167,7 +2246,7 @@ DB.categorias = { ing: [...CAT_ING_DEFAULT], ins: [...CAT_INS_DEFAULT], rec: [..
 async function carregarCategorias() {
   if (!supabase) { toast('Conecte ao Supabase para gerenciar categorias.', 'warning'); return; }
   let data;
-  try { data = await sbSelect('categorias', 'select=tipo,nome&order=nome.asc'); } catch(e) { toast('Erro ao carregar categorias: ' + e.message, 'error'); return; }
+  try { data = await sbSelect('categorias', 'select=tipo,nome&order=nome.asc'); } catch(e) { _falhaCarga = true; toast('Erro ao carregar categorias: ' + e.message, 'error'); return; }
   if (data.length === 0) {
     await popularCategoriesDefault();
   } else {
@@ -2175,9 +2254,8 @@ async function carregarCategorias() {
     DB.categorias.ins = data.filter(c => c.tipo === 'ins').map(c => c.nome);
     DB.categorias.rec = data.filter(c => c.tipo === 'rec').map(c => c.nome).sort((a, b) => a.localeCompare(b));
     // Se rec ainda não tem entradas (banco antigo), popula
-    // Insere categorias de rec que ainda não existem (ex: novas adicionadas no código)
     const recExistentes = DB.categorias.rec;
-    const recFaltando = CAT_REC_DEFAULT.filter(nome => !recExistentes.includes(nome));
+    const recFaltando = recExistentes.length === 0 ? CAT_REC_DEFAULT : [];
     if (recFaltando.length > 0) {
       const rows = recFaltando.map(nome => ({ tipo: 'rec', nome }));
       await sbInsert('categorias', rows);
@@ -2228,15 +2306,18 @@ async function adicionarCategoria(tipo) {
 
 async function removerCategoria(tipo, cat) {
   if (!supabase) { toast('Conecte ao Supabase primeiro!', 'warning'); return; }
-  if (!(await confirmDialog(`Remover categoria <b>"${cat}"</b>?<br><br>Os itens com esta categoria não serão deletados, apenas ficarão sem categoria.`, 'Remover categoria'))) return;
+  if (!(await confirmDialog(`Remover categoria <b>"${esc(cat)}"</b>?<br><br>Os itens desta categoria não serão deletados.`, 'Remover categoria'))) return;
   try { await sbDelete('categorias', 'tipo=eq.'+encodeURIComponent(tipo)+'&nome=eq.'+encodeURIComponent(cat)); } catch(e) { toast('Erro ao remover: ' + e.message, 'error'); return; }
   if (tipo === 'ing') DB.categorias.ing = DB.categorias.ing.filter(c => c !== cat);
   else if (tipo === 'ins') DB.categorias.ins = DB.categorias.ins.filter(c => c !== cat);
   else DB.categorias.rec = DB.categorias.rec.filter(c => c !== cat);
+  if (tipo === 'ing' && ingCatFilter === cat) ingCatFilter = '';
+  if (tipo === 'ins' && insCatFilter === cat) insCatFilter = '';
+  if (tipo === 'rec' && recCatFilter === cat) recCatFilter = '';
   renderCatManager();
-  if (tipo === 'ing') renderIngChips();
-  else if (tipo === 'ins') renderInsChips();
-  else renderRecChips();
+  if (tipo === 'ing') { renderIngChips(); filtrarIngredientes(); }
+  else if (tipo === 'ins') { renderInsChips(); filtrarInsumos(); }
+  else { renderRecChips(); renderReceitas(); }
   toast(`Categoria "${cat}" removida.`, 'success');
 }
 
@@ -2248,9 +2329,8 @@ function renderCatManager() {
     if (cats.length === 0) { el.innerHTML = '<span class="text-muted">Nenhuma categoria.</span>'; return; }
     el.innerHTML = cats.map(c => `
       <div style="display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1.5px solid var(--border);border-radius:20px;padding:5px 12px;font-size:0.82rem;font-weight:600">
-        ${c}
-        <button onclick="removerCategoria('${tipo}','${c.replace(/'/g,"\\'")}')
-        " style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:0.9rem;line-height:1;padding:0">✕</button>
+        ${esc(c)}
+        <button data-cat="${esc(c)}" onclick="removerCategoria('${tipo}', this.dataset.cat)" aria-label="Remover categoria" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:0.9rem;line-height:1;padding:0">✕</button>
       </div>`
     ).join('');
   });
@@ -2262,13 +2342,13 @@ function renderIngChips() {
   if (row) {
     row.innerHTML =
       `<div class="chip ${ingCatFilter === '' ? 'active' : ''}" onclick="filtrarIngCat('')" data-cat="">Todos</div>` +
-      cats.map(c => `<div class="chip ${ingCatFilter === c ? 'active' : ''}" onclick="filtrarIngCat('${c}')" data-cat="${c}">${c}</div>`).join('');
+      cats.map(c => `<div class="chip ${ingCatFilter === c ? 'active' : ''}" onclick="filtrarIngCat(this.dataset.cat)" data-cat="${esc(c)}">${esc(c)}</div>`).join('');
   }
   const sel = document.getElementById('ing-categoria');
   if (sel) {
     const cur = sel.value;
     sel.innerHTML = '<option value="">Selecionar...</option>' +
-      cats.map(c => `<option value="${c}" ${c === cur ? 'selected' : ''}>${c}</option>`).join('');
+      cats.map(c => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
   }
 }
 
@@ -2278,13 +2358,13 @@ function renderInsChips() {
   if (row) {
     row.innerHTML =
       `<div class="chip ${insCatFilter === '' ? 'active' : ''}" onclick="filtrarInsCat('')" data-cat="">Todos</div>` +
-      cats.map(c => `<div class="chip ${insCatFilter === c ? 'active' : ''}" onclick="filtrarInsCat('${c}')" data-cat="${c}">${c}</div>`).join('');
+      cats.map(c => `<div class="chip ${insCatFilter === c ? 'active' : ''}" onclick="filtrarInsCat(this.dataset.cat)" data-cat="${esc(c)}">${esc(c)}</div>`).join('');
   }
   const sel = document.getElementById('ins-categoria');
   if (sel) {
     const cur = sel.value;
     sel.innerHTML = '<option value="">Selecionar...</option>' +
-      cats.map(c => `<option value="${c}" ${c === cur ? 'selected' : ''}>${c}</option>`).join('');
+      cats.map(c => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
   }
 }
 
@@ -2295,13 +2375,13 @@ function renderRecChips() {
   if (row) {
     row.innerHTML =
       `<div class="chip ${recCatFilter === '' ? 'active' : ''}" onclick="filtrarReceitas('')" data-cat="">Todas</div>` +
-      cats.map(c => `<div class="chip ${recCatFilter === c ? 'active' : ''}" onclick="filtrarReceitas('${c}')" data-cat="${c}">${c}</div>`).join('');
+      cats.map(c => `<div class="chip ${recCatFilter === c ? 'active' : ''}" onclick="filtrarReceitas(this.dataset.cat)" data-cat="${esc(c)}">${esc(c)}</div>`).join('');
   }
   // Select no modal de receita
   const sel = document.getElementById('rec-categoria');
   if (sel) {
     const cur = sel.value;
-    sel.innerHTML = cats.map(c => `<option value="${c}" ${c === cur ? 'selected' : ''}>${c}</option>`).join('');
+    sel.innerHTML = cats.map(c => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
   }
 }
 
@@ -2341,17 +2421,17 @@ function renderIngredientes(lista) {
     const pu   = i.qtd_embalagem > 0 ? (i.preco / i.qtd_embalagem) : 0;
     const ultimaAlt = (i.historico_precos || []).slice(-1)[0];
     const hist = ultimaAlt
-      ? `<span class="hist-chip" title="Última alteração">Antes: R$ ${parseFloat(ultimaAlt.preco).toFixed(2)}${ultimaAlt.data ? ' · ' + new Date(ultimaAlt.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'2-digit',year:'2-digit'}) : ''}</span>`
+      ? `<span class="hist-chip" title="Última alteração">Antes: R$ ${brl(parseFloat(ultimaAlt.preco))}${ultimaAlt.data ? ' · ' + new Date(ultimaAlt.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'2-digit',year:'2-digit'}) : ''}</span>`
       : '';
     return `<div class="list-item">
       <div class="list-item-body">
-        <div class="list-item-name">${i.nome}</div>
-        <div class="list-item-sub">${i.qtd_embalagem} ${i.unidade}${i.categoria ? ' · ' + i.categoria : ''}</div>
+        <div class="list-item-name">${esc(i.nome)}</div>
+        <div class="list-item-sub">${i.qtd_embalagem} ${i.unidade}${i.categoria ? ' · ' + esc(i.categoria) : ''}</div>
         ${hist ? `<div style="margin-top:5px">${hist}</div>` : ''}
       </div>
       <div class="list-item-right">
-        <div class="list-item-price">R$ ${parseFloat(i.preco).toFixed(2)}</div>
-        <div class="list-item-unit">R$ ${pu < 0.01 ? pu.toFixed(4) : pu.toFixed(2)}/${i.unidade}</div>
+        <div class="list-item-price">R$ ${brl(parseFloat(i.preco))}</div>
+        <div class="list-item-unit">R$ ${brl(pu, pu < 0.01 ? 4 : 2)}/${i.unidade}</div>
         <div class="list-actions">
           <button class="btn btn-secondary btn-sm btn-icon" onclick="editarIngrediente('${i.id}')">✏️</button>
           <button class="btn btn-danger btn-sm btn-icon"    onclick="deletarIngrediente('${i.id}')">🗑️</button>
@@ -2376,7 +2456,7 @@ function abrirModalIngrediente() {
   document.getElementById('ing-preco-unit-preview').textContent = '';
   // Popular autocomplete com nomes existentes
   const dl = document.getElementById('ing-nome-list');
-  if (dl) dl.innerHTML = DB.ingredientes.map(i => `<option value="${i.nome}">`).join('');
+  if (dl) dl.innerHTML = DB.ingredientes.map(i => `<option value="${esc(i.nome)}">`).join('');
   document.getElementById('modal-ingrediente').classList.remove('hidden');
   setTimeout(() => document.getElementById('ing-nome').focus(), 150);
 }
@@ -2390,7 +2470,7 @@ function editarIngrediente(id) {
   document.getElementById('ing-qtd').value        = i.qtd_embalagem;
   document.getElementById('ing-unidade').value    = i.unidade;
   document.getElementById('ing-preco').value      = i.preco;
-  document.getElementById('ing-categoria').value  = i.categoria || '';
+  selecionarCategoria('ing-categoria', i.categoria);
   document.getElementById('ing-pode-adicional').checked = !!i.pode_ser_adicional;
   atualizarPrecoUnit();
   document.getElementById('modal-ingrediente').classList.remove('hidden');
@@ -2401,19 +2481,16 @@ function atualizarPrecoUnit() {
   const preco = parseFloat(document.getElementById('ing-preco').value)  || 0;
   const un    = document.getElementById('ing-unidade').value;
   const el    = document.getElementById('ing-preco-unit-preview');
-  el.textContent = (qtd > 0 && preco > 0) ? `→ R$ ${((preco/qtd) < 0.01 ? (preco/qtd).toFixed(4) : (preco/qtd).toFixed(2))} por ${un}` : '';
+  el.textContent = (qtd > 0 && preco > 0) ? `→ R$ ${brl(preco/qtd, preco/qtd < 0.01 ? 4 : 2)} por ${un}` : '';
 }
 
-function mostrarImpactoReceitas(itemId, tipo, nomeItem, precoAntigo, precoNovo) {
-  // Insumos não fazem mais parte das receitas — sem impacto a mostrar.
-  if (tipo === 'ins') return;
+function mostrarImpactoReceitas(itemId, nomeItem, antigo, novo) {
+  const precoAntigo = antigo.preco, precoNovo = novo.preco;
+  const diffUnit = novo.preco / novo.qtd_embalagem - antigo.preco / antigo.qtd_embalagem;
   const receitas_afetadas = DB.receitas.map(r => {
     const lista = (r.ingredientes || []);
     if (!lista.find(x => String(x.id) === String(itemId))) return null;
     const custoDepois = calcularCustoReceita(r);
-    const ing_ant = DB.ingredientes.find(x => String(x.id) === String(itemId));
-    const qtdEmb = ing_ant?.qtd_embalagem || 1;
-    const diffUnit = (precoNovo - precoAntigo) / qtdEmb;
     const custoAntes = custoDepois - lista.reduce((s, x) => {
       if (String(x.id) !== String(itemId)) return s;
       return s + diffUnit * (x.quantidade || 0);
@@ -2423,7 +2500,7 @@ function mostrarImpactoReceitas(itemId, tipo, nomeItem, precoAntigo, precoNovo) 
     return { nome: r.nome, custoAntes, custoDepois, diff, pct };
   }).filter(Boolean);
   if (receitas_afetadas.length === 0) return;
-  const subiu = precoNovo > precoAntigo;
+  const subiu = diffUnit > 0;
   const cor = subiu ? 'var(--red)' : 'var(--green)';
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
@@ -2437,18 +2514,18 @@ function mostrarImpactoReceitas(itemId, tipo, nomeItem, precoAntigo, precoNovo) 
       </div>
       <div class="modal-body">
         <div style="background:var(--bg2);border-radius:var(--radius);padding:12px;margin-bottom:14px;font-size:0.85rem">
-          <b>${nomeItem}</b>: R$ ${parseFloat(precoAntigo).toFixed(2)} → <b style="color:${cor}">R$ ${parseFloat(precoNovo).toFixed(2)}</b>
+          <b>${esc(nomeItem)}</b>: R$ ${brl(parseFloat(precoAntigo))} (${antigo.qtd_embalagem} ${antigo.unidade}) → <b style="color:${cor}">R$ ${brl(parseFloat(precoNovo))}</b> (${novo.qtd_embalagem} ${novo.unidade})
         </div>
         <div class="section-label" style="margin-bottom:10px">${receitas_afetadas.length} receita(s) afetada(s)</div>
         ${receitas_afetadas.map(r => `
           <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:8px">
-            <div style="font-weight:700;margin-bottom:6px">${r.nome}</div>
+            <div style="font-weight:700;margin-bottom:6px">${esc(r.nome)}</div>
             <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text2)">
-              <span>Antes: R$ ${r.custoAntes.toFixed(2)}</span>
-              <span>Agora: <b style="color:${cor}">R$ ${r.custoDepois.toFixed(2)}</b></span>
+              <span>Antes: R$ ${brl(r.custoAntes)}</span>
+              <span>Agora: <b style="color:${cor}">R$ ${brl(r.custoDepois)}</b></span>
             </div>
             <div style="margin-top:4px;font-size:0.78rem;font-weight:700;color:${cor}">
-              ${r.diff > 0 ? '+' : ''}R$ ${r.diff.toFixed(2)} (${r.diff > 0 ? '+' : ''}${r.pct}%)
+              ${r.diff > 0 ? '+' : ''}R$ ${brl(r.diff)} (${r.pct === '—' ? '—' : (r.diff > 0 ? '+' : '') + r.pct + '%'})
             </div>
           </div>`).join('')}
       </div>
@@ -2468,14 +2545,15 @@ async function salvarIngrediente() {
   const podeAdicional = document.getElementById('ing-pode-adicional').checked;
   const editId    = document.getElementById('ing-edit-id').value;
 
-  if (!nome || !qtd || !preco) { toast('Preencha os campos obrigatórios!', 'error'); return; }
+  if (!nome || !(qtd > 0) || !(preco >= 0)) { toast('Preencha os campos obrigatórios!', 'error'); return; }
 
   const payload = { nome, qtd_embalagem: qtd, unidade, preco, categoria, pode_ser_adicional: podeAdicional };
+  let itemAntigo = null;
 
   if (editId) {
     const atual = DB.ingredientes.find(x => String(x.id) === String(editId));
-    const hist  = atual?.historico_precos || [];
-    const precoAntigoIng = atual?.preco;
+    const hist  = [...(atual?.historico_precos || [])];
+    itemAntigo = atual ? { ...atual } : null;
     if (atual && atual.preco !== preco) hist.push({ preco: atual.preco, data: new Date().toISOString() });
     payload.historico_precos = hist;
 
@@ -2490,7 +2568,7 @@ async function salvarIngrediente() {
       try {
         const _r = await sbInsert('ingredientes', [payload]).then(r=>Array.isArray(r)?r[0]:r);
         const _row = Array.isArray(_r) ? _r[0] : _r;
-        if (_row && _row.id) payload.id = _row.id;
+        if (_row && _row.id) Object.assign(payload, _row);
       } catch(e) { toast('Erro ao salvar: ' + e.message, 'error'); return; }
     } else {
       payload.id = Date.now();
@@ -2502,13 +2580,15 @@ async function salvarIngrediente() {
   filtrarIngredientes();
   fecharModal('modal-ingrediente');
   toast(editId ? 'Ingrediente atualizado!' : 'Ingrediente adicionado!', 'success');
-  if (editId && precoAntigoIng !== undefined && precoAntigoIng !== preco) {
-    setTimeout(() => mostrarImpactoReceitas(editId, 'ing', nome, precoAntigoIng, preco), 300);
+  if (itemAntigo && itemAntigo.qtd_embalagem > 0 && itemAntigo.preco / itemAntigo.qtd_embalagem !== preco / qtd) {
+    setTimeout(() => mostrarImpactoReceitas(editId, nome, itemAntigo, payload), 300);
   }
 }
 
 async function deletarIngrediente(id) {
-  if (!(await confirmDialog('Tem certeza que deseja deletar este ingrediente?<br><br>Esta ação não pode ser desfeita.', 'Deletar ingrediente'))) return;
+  const usadoEm = DB.receitas.filter(r => (r.ingredientes || []).some(x => String(x.id) === String(id))).length;
+  const aviso = usadoEm ? `<br><br><b>⚠️ Usado em ${usadoEm} receita(s)</b> — o custo delas vai ficar menor que o real.` : '';
+  if (!(await confirmDialog(`Tem certeza que deseja deletar este ingrediente?${aviso}<br><br>Esta ação não pode ser desfeita.`, 'Deletar ingrediente'))) return;
   if (supabase) {
     try { await sbDelete('ingredientes', 'id=eq.'+id); } catch(e) { toast('Erro: ' + e.message, 'error'); return; }
     // Apaga entradas de estoque órfãs
@@ -2561,17 +2641,17 @@ function renderInsumos(lista) {
     const pu   = i.qtd_embalagem > 0 ? (i.preco / i.qtd_embalagem) : 0;
     const ultimaAlt = (i.historico_precos || []).slice(-1)[0];
     const hist = ultimaAlt
-      ? `<span class="hist-chip" title="Última alteração">Antes: R$ ${parseFloat(ultimaAlt.preco).toFixed(2)}${ultimaAlt.data ? ' · ' + new Date(ultimaAlt.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'2-digit',year:'2-digit'}) : ''}</span>`
+      ? `<span class="hist-chip" title="Última alteração">Antes: R$ ${brl(parseFloat(ultimaAlt.preco))}${ultimaAlt.data ? ' · ' + new Date(ultimaAlt.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'2-digit',year:'2-digit'}) : ''}</span>`
       : '';
     return `<div class="list-item">
       <div class="list-item-body">
-        <div class="list-item-name">${i.nome}</div>
-        <div class="list-item-sub">${i.qtd_embalagem} ${i.unidade}${i.categoria ? ' · ' + i.categoria : ''}</div>
+        <div class="list-item-name">${esc(i.nome)}</div>
+        <div class="list-item-sub">${i.qtd_embalagem} ${i.unidade}${i.categoria ? ' · ' + esc(i.categoria) : ''}</div>
         ${hist ? `<div style="margin-top:5px">${hist}</div>` : ''}
       </div>
       <div class="list-item-right">
-        <div class="list-item-price">R$ ${parseFloat(i.preco).toFixed(2)}</div>
-        <div class="list-item-unit">R$ ${pu < 0.01 ? pu.toFixed(4) : pu.toFixed(2)}/${i.unidade}</div>
+        <div class="list-item-price">R$ ${brl(parseFloat(i.preco))}</div>
+        <div class="list-item-unit">R$ ${brl(pu, pu < 0.01 ? 4 : 2)}/${i.unidade}</div>
         <div class="list-actions">
           <button class="btn btn-secondary btn-sm btn-icon" onclick="editarInsumo('${i.id}')">✏️</button>
           <button class="btn btn-danger btn-sm btn-icon"    onclick="deletarInsumo('${i.id}')">🗑️</button>
@@ -2605,7 +2685,7 @@ function editarInsumo(id) {
   document.getElementById('ins-qtd').value        = i.qtd_embalagem;
   document.getElementById('ins-unidade').value    = i.unidade;
   document.getElementById('ins-preco').value      = i.preco;
-  document.getElementById('ins-categoria').value  = i.categoria || '';
+  selecionarCategoria('ins-categoria', i.categoria);
   document.getElementById('modal-insumo').classList.remove('hidden');
 }
 
@@ -2617,14 +2697,13 @@ async function salvarInsumo() {
   const categoria = document.getElementById('ins-categoria').value.trim();
   const editId    = document.getElementById('ins-edit-id').value;
 
-  if (!nome || !qtd || !preco) { toast('Preencha os campos obrigatórios!', 'error'); return; }
+  if (!nome || !(qtd > 0) || !(preco >= 0)) { toast('Preencha os campos obrigatórios!', 'error'); return; }
 
   const payload = { nome, qtd_embalagem: qtd, unidade, preco, categoria };
 
   if (editId) {
     const atual = DB.insumos.find(x => String(x.id) === String(editId));
-    const hist  = atual?.historico_precos || [];
-    const precoAntigoIns = atual?.preco;
+    const hist  = [...(atual?.historico_precos || [])];
     if (atual && atual.preco !== preco) hist.push({ preco: atual.preco, data: new Date().toISOString() });
     payload.historico_precos = hist;
 
@@ -2639,7 +2718,7 @@ async function salvarInsumo() {
       try {
         const _r = await sbInsert('insumos', [payload]).then(r=>Array.isArray(r)?r[0]:r);
         const _row = Array.isArray(_r) ? _r[0] : _r;
-        if (_row && _row.id) payload.id = _row.id;
+        if (_row && _row.id) Object.assign(payload, _row);
       } catch(e) { toast('Erro: ' + e.message, 'error'); return; }
     } else {
       payload.id = Date.now();
@@ -2647,13 +2726,10 @@ async function salvarInsumo() {
     DB.insumos.push(payload);
     DB.insumos.sort((a, b) => a.nome.localeCompare(b.nome));
   }
-  renderInsumos();
   renderInsChips();
+  filtrarInsumos();
   fecharModal('modal-insumo');
   toast(editId ? 'Insumo atualizado!' : 'Insumo adicionado!', 'success');
-  if (editId && precoAntigoIns !== undefined && precoAntigoIns !== preco) {
-    setTimeout(() => mostrarImpactoReceitas(editId, 'ins', nome, precoAntigoIns, preco), 300);
-  }
 }
 
 async function deletarInsumo(id) {
@@ -2665,8 +2741,8 @@ async function deletarInsumo(id) {
   }
   DB.insumos = DB.insumos.filter(x => String(x.id) !== String(id));
   DB.estoque = DB.estoque.filter(x => !(String(x.item_id) === String(id) && x.tipo === 'insumo'));
-  renderInsumos();
   renderInsChips();
+  filtrarInsumos();
   if (document.getElementById('page-estoque')?.classList.contains('active')) renderEstoque();
   toast('Insumo removido.', 'success');
 }
@@ -2674,6 +2750,13 @@ async function deletarInsumo(id) {
 // ──────────────────────────────────────────
 //  HELPERS GERAIS
 // ──────────────────────────────────────────
+// Seleciona a categoria do item mesmo que ela já tenha sido removida da lista
+function selecionarCategoria(selId, cat) {
+  const sel = document.getElementById(selId);
+  if (cat && ![...sel.options].some(o => o.value === cat)) sel.add(new Option(cat, cat));
+  sel.value = cat || '';
+}
+
 function fecharModal(id) {
   document.getElementById(id).classList.add('hidden');
 }
@@ -2681,7 +2764,7 @@ function fecharModal(id) {
 function toast(msg, tipo = 'success') {
   const el = document.createElement('div');
   el.className = `toast ${tipo}`;
-  el.innerHTML = `<span>${tipo === 'success' ? '✅' : tipo === 'error' ? '❌' : '⚠️'}</span>${msg}`;
+  el.innerHTML = `<span>${tipo === 'success' ? '✅' : tipo === 'error' ? '❌' : '⚠️'}</span>${esc(msg)}`;
   document.getElementById('toast-container').appendChild(el);
   setTimeout(() => el.remove(), 3500);
 }
@@ -2784,6 +2867,28 @@ function fatorItem(item, r) {
   return fatorAro(item.aro);
 }
 
+// Rendimento de 1 lote, na unidade da receita (un, g ou kg)
+function rendimentoBase(r) {
+  return r.rendimento || (r.rendimento_unidade === 'g' ? 1000 : 1);
+}
+// Quantos lotes o item consome (proporcional): base do estoque, mercado e custo
+function lotesConsumidos(item, r) {
+  const fator = fatorItem(item, r);
+  const qtd   = item.quantidade || 1;
+  return (r.rendimento_unidade || 'un') === 'un' ? qtd / rendimentoBase(r) * fator : qtd * fator;
+}
+// Produção pra atender o item. 'un' arredonda pra receita inteira; por peso é proporcional.
+// mult = por quanto multiplicar cada ingrediente da receita
+function calcularProducao(qtd, r, fator) {
+  const rend = rendimentoBase(r);
+  if ((r.rendimento_unidade || 'un') !== 'un') {
+    const lotes = qtd * fator;
+    return { lotes, mult: lotes, total: lotes * rend, sobra: 0, unidade: r.rendimento_unidade };
+  }
+  const lotes = Math.ceil(qtd / rend);
+  return { lotes, mult: lotes * fator, total: lotes * rend, sobra: lotes * rend - qtd, unidade: 'un.' };
+}
+
 // Custo unitário escalado pelo aro/peso: ingredientes recebem o fator.
 // Insumos não fazem mais parte da receita — vêm direto do pedido.
 function calcularCustoUnitarioEscalado(r, aro, fatorOverride) {
@@ -2838,7 +2943,8 @@ document.addEventListener('click', e => {
   if (e.target.classList.contains('modal-overlay')) {
     // Se for o modal-confirm, conta como "Cancelar"
     if (e.target.id === 'modal-confirm' && _confirmResolve) { _confirmResolve(false); return; }
-    fecharModal(e.target.id);
+    if (e.target.id) fecharModal(e.target.id);
+    else e.target.remove(); // modal criado na hora (ex: impacto nas receitas)
   }
 });
 
@@ -2859,6 +2965,15 @@ const CAT_ICONS = {
   'Docinhos':      '🍬',
   'Sazonal':       '🌸'
 };
+
+// Categorias novas já trazem o emoji no nome ("🎉 Bolo de Festas"); as antigas não
+function iconeCategoria(cat) {
+  const m = String(cat || '').match(/^\p{Extended_Pictographic}\uFE0F?/u);
+  return m ? m[0] : (CAT_ICONS[cat] || '🍰');
+}
+function nomeCategoria(cat) {
+  return iconeCategoria(cat) + ' ' + String(cat || '').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
+}
 
 // ──────────────────────────────────────────
 //  RECEITAS — RENDER
@@ -2884,8 +2999,9 @@ function renderReceitas() {
     if (sortMode === 'alfa') return a.nome.localeCompare(b.nome);
     if (sortMode === 'preco-desc') return (parseFloat(b.preco_venda) || 0) - (parseFloat(a.preco_venda) || 0);
     if (sortMode === 'preco-asc') return (parseFloat(a.preco_venda) || 0) - (parseFloat(b.preco_venda) || 0);
-    // recente: por id decrescente (mais recentes primeiro)
-    return (parseInt(b.id) || 0) - (parseInt(a.id) || 0);
+    // recente: data de criação (o id é uuid, não serve pra ordenar)
+    const criado = x => Date.parse(x.created_at) || Number(x.id) || 0;
+    return criado(b) - criado(a);
   });
 
   const label = document.getElementById('rec-count-label');
@@ -2915,16 +3031,16 @@ function renderReceitas() {
     const custoLabelCard = rUnitCard !== 'un' ? `Custo/${rUnitCard === 'g' ? 'g' : 'kg'}` : 'Custo/un';
     return `<div class="rec-card" onclick="verReceita('${r.id}')">
       <div class="rec-card-top">
-        <span class="rec-card-emoji">${CAT_ICONS[r.categoria] || '🍰'}</span>
-        <span class="badge badge-accent">${r.categoria}</span>
+        <span class="rec-card-emoji">${iconeCategoria(r.categoria)}</span>
+        <span class="badge badge-accent">${esc(r.categoria)}</span>
       </div>
-      <div class="rec-card-name">${r.nome}</div>
-      <div class="rec-card-desc">${r.descricao || '—'}</div>
+      <div class="rec-card-name">${esc(r.nome)}</div>
+      <div class="rec-card-desc">${esc(r.descricao || '—')}</div>
       <div class="rec-card-footer">
-        <span>${custoLabelCard}: <b style="color:var(--accent)">R$ ${custoUnitario.toFixed(rUnitCard === 'g' ? 4 : 2)}</b></span>
-        <span>Venda: <b>${precoVenda > 0 ? 'R$ ' + precoVenda.toFixed(2) : '—'}</b></span>
+        <span>${custoLabelCard}: <b style="color:var(--accent)">R$ ${brl(custoTotal / rendimento, rUnitCard === 'g' ? 4 : 2)}</b></span>
+        <span>Venda${rUnitCard !== 'un' ? ' (lote)' : ''}: <b>${precoVenda > 0 ? 'R$ ' + brl(precoVenda) : '—'}</b></span>
       </div>
-      ${r.rendimento ? `<div style="font-size:0.75rem;color:var(--text3);margin-top:4px;font-style:italic">Total: R$ ${custoTotal.toFixed(2)} · rende ${rendLabelCard}</div>` : ''}
+      ${r.rendimento ? `<div style="font-size:0.75rem;color:var(--text3);margin-top:4px;font-style:italic">Total: R$ ${brl(custoTotal)} · rende ${rendLabelCard}</div>` : ''}
       ${margem !== null ? `<div style="margin-top:8px"><span class="badge" style="background:${selo.bg};color:${selo.cor}">${selo.icon} ${selo.label} · ${(margem*100).toFixed(0)}%</span></div>` : ''}
       <div class="rec-card-actions" onclick="event.stopPropagation()">
         <button class="btn btn-secondary btn-sm" onclick="editarReceita('${r.id}')">✏️ Editar</button>
@@ -2959,7 +3075,7 @@ function addLinhaIngReceira() {
         list="${uid}_list"
         oninput="resolverIngId(this)">
       <datalist id="${uid}_list">
-        ${DB.ingredientes.map(i => `<option value="${i.nome}" data-id="${i.id}">`).join('')}
+        ${DB.ingredientes.map(i => `<option value="${esc(i.nome)}" data-id="${i.id}">`).join('')}
       </datalist>
     </div>
     <input type="number" class="form-input" style="font-size:0.85rem;padding:9px" placeholder="Qtd" oninput="recalcularCusto()">
@@ -3007,7 +3123,7 @@ function recalcularCusto() {
   });
 
   const elCustoTotal = document.getElementById('rec-custo-total');
-  if (elCustoTotal) elCustoTotal.textContent = 'R$ ' + total.toFixed(2);
+  if (elCustoTotal) elCustoTotal.textContent = 'R$ ' + brl(total);
 
   const resumoDiv   = document.getElementById('rec-resumo-lista');
   const resumoItens = document.getElementById('rec-resumo-itens');
@@ -3016,10 +3132,10 @@ function recalcularCusto() {
       resumoDiv.style.display = 'block';
       resumoItens.innerHTML = itensResumo.map(item =>
         '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;border-bottom:1px solid rgba(144,71,70,0.12)">' +
-        '<span style="flex:1">' + item.nome + ' <span style="opacity:0.7">×' + item.qtd + (item.unidade ? ' ' + item.unidade : '') + '</span></span>' +
+        '<span style="flex:1">' + esc(item.nome) + ' <span style="opacity:0.7">×' + item.qtd + (item.unidade ? ' ' + item.unidade : '') + '</span></span>' +
         '<span style="margin-left:8px;white-space:nowrap">' +
-        '<span style="opacity:0.6;font-size:0.72rem">R$' + item.valorUnit.toFixed(3) + '/un</span>' +
-        '<span style="font-weight:700;margin-left:6px">R$ ' + item.custo.toFixed(2) + '</span>' +
+        '<span style="opacity:0.6;font-size:0.72rem">R$ ' + brl(item.valorUnit, 3) + '/' + (item.unidade || 'un') + '</span>' +
+        '<span style="font-weight:700;margin-left:6px">R$ ' + brl(item.custo) + '</span>' +
         '</span></div>'
       ).join('');
     } else {
@@ -3033,8 +3149,9 @@ function recalcularCusto() {
 // Atualiza os campos de custo/unidade e margem dentro do modal de Nova/Editar Receita.
 // Usa o helper calcularMargem(preco, custo) e o selomargem para padrão visual unificado.
 function atualizarMargemUI(custo) {
-  const c        = custo !== undefined ? custo : parseFloat(document.getElementById('rec-custo-total').textContent.replace('R$ ', '')) || 0;
-  const rendimento = parseInt(document.getElementById('rec-rendimento').value) || 1;
+  const custoTela = document.getElementById('rec-custo-total').textContent.replace('R$ ', '').replace(/\./g, '').replace(',', '.');
+  const c        = custo !== undefined ? custo : parseFloat(custoTela) || 0;
+  const rendimento = parseFloat(document.getElementById('rec-rendimento').value) || 1;
   const unidade    = document.getElementById('rec-rendimento-unidade')?.value || 'un';
   const venda      = parseFloat(document.getElementById('rec-preco-venda').value) || 0;
   const el         = document.getElementById('rec-margem');
@@ -3046,11 +3163,11 @@ function atualizarMargemUI(custo) {
     vendaCalc = venda;        // preço do lote
     const rendLabel = unidade === 'kg' ? `${rendimento}kg` : `${rendimento}g`;
     const custoG    = unidade === 'kg' ? c / (rendimento * 1000) : c / rendimento;
-    labelRend = `R$ ${custoG.toFixed(4)}/g (rende ${rendLabel})`;
+    labelRend = `R$ ${brl(custoG, 4)}/g (rende ${rendLabel})`;
   } else {
     custoCalc = c / rendimento;
     vendaCalc = venda / rendimento;
-    labelRend = rendimento > 1 ? `R$ ${custoCalc.toFixed(2)} (rende ${rendimento} un)` : '—';
+    labelRend = rendimento > 1 ? `R$ ${brl(custoCalc)} (rende ${rendimento} un)` : '—';
   }
   if (elUnit) elUnit.textContent = labelRend;
   const m = calcularMargem(vendaCalc, custoCalc);
@@ -3090,7 +3207,10 @@ function abrirModalReceita() {
   document.getElementById('rec-ing-lista').innerHTML = '';
   document.getElementById('rec-custo-total').textContent = 'R$ 0,00';
   document.getElementById('rec-margem').textContent = '—';
+  document.getElementById('rec-custo-porcao').textContent = '—';
+  document.getElementById('rec-resumo-lista').style.display = 'none';
   renderRecChips();
+  document.getElementById('rec-categoria').selectedIndex = 0;
   document.getElementById('modal-receita').classList.remove('hidden');
 }
 
@@ -3100,7 +3220,7 @@ function editarReceita(id) {
   document.getElementById('rec-edit-id').value          = id;
   document.getElementById('rec-modal-title').textContent = 'Editar Receita';
   document.getElementById('rec-nome').value             = r.nome;
-  document.getElementById('rec-categoria').value        = r.categoria;
+  selecionarCategoria('rec-categoria', r.categoria);
   document.getElementById('rec-descricao').value        = r.descricao || '';
   document.getElementById('rec-rendimento').value         = r.rendimento || '';
   document.getElementById('rec-rendimento-unidade').value = r.rendimento_unidade || 'un';
@@ -3130,18 +3250,29 @@ async function salvarReceita() {
   if (!nome) { toast('Informe o nome da receita!', 'error'); return; }
 
   const ingredientes = [];
+  const invalidos = [];
   document.querySelectorAll('#rec-ing-lista .recipe-row').forEach(row => {
     const id  = row.dataset.ingId;
     const qtd = parseFloat(row.querySelector('input[type="number"]').value) || 0;
+    const digitado = row.querySelector('.rec-ing-input').value.trim();
     if (id && qtd > 0) ingredientes.push({ id, quantidade: qtd });
+    else if (digitado) invalidos.push(digitado + (id ? ' (sem quantidade)' : ' (não cadastrado)'));
   });
+  // Antes essas linhas sumiam sem aviso ao salvar
+  if (invalidos.length) { toast('Corrija: ' + invalidos.join(', '), 'error'); return; }
+
+  // A coluna rendimento é inteira: 1,5 kg vira 1500 g
+  let rendimento = parseFloat(document.getElementById('rec-rendimento').value) || null;
+  let rendUnidade = document.getElementById('rec-rendimento-unidade').value || 'un';
+  if (rendimento && rendUnidade === 'kg' && !Number.isInteger(rendimento)) { rendimento *= 1000; rendUnidade = 'g'; }
+  if (rendimento) rendimento = Math.max(1, Math.round(rendimento));
 
   const payload = {
     nome,
     categoria:   document.getElementById('rec-categoria').value,
     descricao:   document.getElementById('rec-descricao').value.trim(),
-    rendimento:         parseInt(document.getElementById('rec-rendimento').value) || null,
-    rendimento_unidade: document.getElementById('rec-rendimento-unidade').value || 'un',
+    rendimento,
+    rendimento_unidade: rendUnidade,
     preco_venda:        parseFloat(document.getElementById('rec-preco-venda').value) || null,
     obs:         document.getElementById('rec-obs').value.trim(),
     ingredientes,
@@ -3161,7 +3292,7 @@ async function salvarReceita() {
       try {
         const _r = await sbInsert('receitas', [payload]).then(r=>Array.isArray(r)?r[0]:r);
         const _row = Array.isArray(_r) ? _r[0] : _r;
-        if (_row && _row.id) payload.id = _row.id;
+        if (_row && _row.id) Object.assign(payload, _row);
       } catch(e) { toast('Erro: ' + e.message, 'error'); return; }
     } else {
       payload.id = Date.now();
@@ -3207,10 +3338,10 @@ function verReceita(id) {
       ? (ing.preco / ing.qtd_embalagem) * (item.quantidade || 0)
       : 0;
     return `<div class="mercado-item">
-      <span style="min-width:0;flex:1">${ing?.nome || '?'}</span>
+      <span style="min-width:0;flex:1">${esc(ing?.nome || '?')}</span>
       <div style="text-align:right;flex-shrink:0;margin-left:8px">
         <div style="font-size:0.85rem">${item.quantidade} ${ing?.unidade || ''}</div>
-        <div style="font-size:0.75rem;color:var(--accent);font-weight:600">R$ ${custo.toFixed(2)}</div>
+        <div style="font-size:0.75rem;color:var(--accent);font-weight:600">R$ ${brl(custo)}</div>
       </div>
     </div>`;
   }).join('');
@@ -3218,15 +3349,15 @@ function verReceita(id) {
   document.getElementById('det-rec-title').textContent = r.nome;
   document.getElementById('det-rec-body').innerHTML = `
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-      <span class="badge badge-accent">${r.categoria}</span>
+      <span class="badge badge-accent">${esc(r.categoria)}</span>
       ${r.rendimento ? `<span class="badge badge-gray">rende ${rendLabel}</span>` : ''}
     </div>
-    ${r.descricao ? `<p class="text-muted" style="margin-bottom:14px">${r.descricao}</p>` : ''}
+    ${r.descricao ? `<p class="text-muted" style="margin-bottom:14px">${esc(r.descricao)}</p>` : ''}
 
     ${ingRows ? `<div class="section-label">🧂 Ingredientes</div><div class="card" style="padding:12px;margin-bottom:12px">${ingRows}
       <div class="mercado-item" style="background:var(--accent-light);border-radius:8px;padding:8px;margin-top:8px">
         <span style="font-weight:700">Subtotal ingredientes</span>
-        <span style="font-weight:700;color:var(--accent)">R$ ${(r.ingredientes||[]).reduce((s,it)=>{const ing=DB.ingredientes.find(x=>String(x.id)===String(it.id));return s+((ing&&ing.qtd_embalagem)?(ing.preco/ing.qtd_embalagem)*(it.quantidade||0):0);},0).toFixed(2)}</span>
+        <span style="font-weight:700;color:var(--accent)">R$ ${brl(custoTotal)}</span>
       </div>
     </div>` : ''}
 
@@ -3234,7 +3365,7 @@ function verReceita(id) {
     <div class="card" style="padding:12px;margin-bottom:12px">
       <div class="mercado-item">
         <span>Custo total da receita</span>
-        <span style="font-weight:700">R$ ${custoTotal.toFixed(2)}</span>
+        <span style="font-weight:700">R$ ${brl(custoTotal)}</span>
       </div>
       <div class="mercado-item">
         <span>Rendimento</span>
@@ -3242,16 +3373,16 @@ function verReceita(id) {
       </div>
       <div class="mercado-item" style="background:var(--accent-light);border-radius:8px;padding:8px;margin-top:4px">
         <span style="font-weight:700">${custoLabel}</span>
-        <span style="font-weight:700;color:var(--accent)">R$ ${custoUnitario.toFixed(rUnit === 'g' ? 4 : 2)}</span>
+        <span style="font-weight:700;color:var(--accent)">R$ ${brl(custoTotal / rendimento, rUnit === 'g' ? 4 : 2)}</span>
       </div>
       ${precoVenda > 0 ? `
         <div class="mercado-item" style="margin-top:8px">
           <span>${vendaLabel}</span>
-          <span style="font-weight:700">R$ ${precoVenda.toFixed(2)}</span>
+          <span style="font-weight:700">R$ ${brl(precoVenda)}</span>
         </div>
         <div class="mercado-item">
           <span>${lucroLabel}</span>
-          <span style="font-weight:700;color:${lucroUnit >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${lucroUnit.toFixed(2)}</span>
+          <span style="font-weight:700;color:${lucroUnit >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${brl(lucroUnit)}</span>
         </div>
         <div class="mercado-item" style="background:${selo.bg};border-radius:8px;padding:8px;margin-top:4px">
           <span style="font-weight:700;color:${selo.cor}">${selo.icon} ${selo.label}</span>
@@ -3260,7 +3391,7 @@ function verReceita(id) {
       ` : `<p class="text-muted" style="margin-top:8px;font-size:0.82rem">⚠️ Defina o preço de venda para ver lucro e margem.</p>`}
     </div>
 
-    ${r.obs ? `<div class="section-label">📝 Observações</div><p class="text-muted">${r.obs}</p>` : ''}
+    ${r.obs ? `<div class="section-label">📝 Observações</div><p class="text-muted">${esc(r.obs)}</p>` : ''}
 
     ${(() => {
       const calc = calcularEstoqueReceita(r.id);
@@ -3268,11 +3399,11 @@ function verReceita(id) {
       const cor = calc.emEstoque > 0 ? 'var(--green)' : 'var(--text3)';
       return `<div class="section-label" style="margin-top:14px">📦 Estoque (calculado de pedidos)</div>
       <div class="card" style="padding:12px;margin-bottom:12px">
-        <div class="mercado-item"><span>Total produzido</span><span style="font-weight:700">${calc.totalProduzido} un (${calc.lotes} lote${calc.lotes !== 1 ? 's' : ''})</span></div>
-        <div class="mercado-item"><span>Total vendido</span><span style="font-weight:700">${calc.totalVendido} un</span></div>
+        <div class="mercado-item"><span>Total produzido</span><span style="font-weight:700">${formatarNumero(calc.totalProduzido)} ${calc.unidade} (${calc.lotes} lote${calc.lotes !== 1 ? 's' : ''})</span></div>
+        <div class="mercado-item"><span>Total vendido</span><span style="font-weight:700">${formatarNumero(calc.totalVendido)} ${calc.unidade}</span></div>
         <div class="mercado-item" style="background:var(--accent-light);border-radius:8px;padding:8px;margin-top:4px">
           <span style="font-weight:700">Em estoque</span>
-          <span style="font-weight:800;color:${cor};font-size:1.1rem">${calc.emEstoque} un</span>
+          <span style="font-weight:800;color:${cor};font-size:1.1rem">${formatarNumero(calc.emEstoque)} ${calc.unidade}</span>
         </div>
       </div>`;
     })()}
@@ -3285,11 +3416,13 @@ function verReceita(id) {
 function imprimirReceita() {
   const body = document.getElementById('det-rec-body').innerHTML;
   const win  = window.open('', '_blank');
-  win.document.write(`<html><head><title>Receita</title>
+  if (!win) { toast('O navegador bloqueou a janela de impressão.', 'error'); return; }
+  const titulo = esc(document.getElementById('det-rec-title').textContent);
+  win.document.write(`<html><head><title>${titulo}</title>
     <style>body{font-family:sans-serif;padding:20px;color:#222}
     .mercado-item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee}
     .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;margin:2px;background:#eee}
-    </style></head><body>${body}</body></html>`);
+    </style></head><body><h1>${titulo}</h1>${body}</body></html>`);
   win.document.close();
   win.print();
 }
@@ -3297,31 +3430,36 @@ function imprimirReceita() {
 // ──────────────────────────────────────────
 //  PEDIDOS — HELPERS
 // ──────────────────────────────────────────
-function gerarIdPedido() {
-  if (DB.pedidos.length === 0) return '0001';
-  const maxId = Math.max(...DB.pedidos.map(p => parseInt(p.numero_pedido || '0') || 0));
+function gerarIdPedido(lista = DB.pedidos) {
+  if (lista.length === 0) return '0001';
+  const maxId = Math.max(...lista.map(p => parseInt(p.numero_pedido || '0') || 0));
   return String(maxId + 1).padStart(4, '0');
 }
 
 function formatarItensPedido(p) {
-  return (p.itens || []).map(i => {
-    const r = DB.receitas.find(x => String(x.id) === String(i.receita_id));
-    if (!r) return '?';
+  return (p.itens || []).map((i, idx) => {
+    const r = DB.receitas.find(x => String(x.id) === String(i.receita_id)) || snapshotDoItem(p, idx) || { nome: '(receita removida)' };
     const suf = i.peso
       ? ` ⚖️${i.peso >= 1000 ? (i.peso/1000).toLocaleString('pt-BR') + 'kg' : i.peso + 'g'}`
       : (i.aro !== null && i.aro !== undefined && i.aro !== '') ? ` 📐${i.aro}` : '';
-    return `${r.nome}${suf} ×${i.quantidade}`;
+    return `${esc(r.nome)}${suf} ×${i.quantidade}`;
   }).join(', ') || '—';
 }
 
+// Snapshot do item na posição idx. A mesma receita pode aparecer mais de uma vez no pedido
+// (ex: aro 15 e aro 25), então casa pela ordem de aparição e não só pelo id da receita.
+function snapshotDoItem(p, idx) {
+  if (p.status !== 'efetuado' || !Array.isArray(p.itens_snapshot)) return null;
+  const id    = String(p.itens[idx].receita_id);
+  const ordem = p.itens.slice(0, idx).filter(i => String(i.receita_id) === id).length;
+  return p.itens_snapshot.filter(s => String(s.receita_id) === id)[ordem] || null;
+}
+
 function calcularTotalPedido(p) {
-  const usarSnapItens = p.status === 'efetuado' && Array.isArray(p.itens_snapshot) && p.itens_snapshot.length > 0;
-  let total = (p.itens || []).reduce((acc, i) => {
+  let total = (p.itens || []).reduce((acc, i, idx) => {
     // Só usa snapshot se pedido estiver efetuado E houver snapshot válido
-    if (usarSnapItens) {
-      const snap = p.itens_snapshot.find(s => String(s.receita_id) === String(i.receita_id));
-      if (snap) return acc + (snap.preco_unitario || 0) * (i.quantidade || 1);
-    }
+    const snap = snapshotDoItem(p, idx);
+    if (snap) return acc + (snap.preco_unitario || 0) * (i.quantidade || 1);
     // Preço cobrado salvo no item tem prioridade sobre o preco_venda da receita
     if (typeof i.preco_cobrado === 'number' && i.preco_cobrado > 0) {
       return acc + i.preco_cobrado * (i.quantidade || 1);
@@ -3337,7 +3475,7 @@ function calcularTotalPedido(p) {
     total += p.insumos_snapshot.reduce((acc, s) => acc + (s.preco_cobrado || 0), 0);
   } else {
     total += (p.insumos_pedido || []).reduce((acc, i) => {
-      if (typeof i.preco_cobrado === 'number' && i.preco_cobrado > 0) return acc + i.preco_cobrado;
+      if (typeof i.preco_cobrado === 'number') return acc + i.preco_cobrado;
       // Fallback: custo do insumo
       const ins = DB.insumos.find(x => String(x.id) === String(i.insumo_id));
       if (!ins || !ins.qtd_embalagem) return acc;
@@ -3350,7 +3488,7 @@ function calcularTotalPedido(p) {
     total += p.adicionais_snapshot.reduce((acc, s) => acc + (s.preco_cobrado || 0), 0);
   } else {
     total += (p.adicionais_pedido || []).reduce((acc, i) => {
-      if (typeof i.preco_cobrado === 'number' && i.preco_cobrado > 0) return acc + i.preco_cobrado;
+      if (typeof i.preco_cobrado === 'number') return acc + i.preco_cobrado;
       const ing = DB.ingredientes.find(x => String(x.id) === String(i.ingrediente_id));
       if (!ing || !ing.qtd_embalagem) return acc;
       return acc + (ing.preco / ing.qtd_embalagem) * (i.quantidade || 0);
@@ -3418,6 +3556,12 @@ function filtrarPedidos() {
   renderPedidos(filtrado);
 }
 
+// Re-renderiza respeitando busca/filtros ativos e o calendário aberto
+function atualizarPedidosUI() {
+  if (!document.getElementById('ped-calendario').classList.contains('hidden')) renderCalendario();
+  filtrarPedidos();
+}
+
 function renderPedidos(lista) {
   const dados    = lista !== undefined ? lista : DB.pedidos;
   const badge    = document.getElementById('badge-pedidos');
@@ -3451,8 +3595,8 @@ function renderPedidos(lista) {
     return `<div class="ped-row">
       <div class="ped-row-top">
         <div>
-          <div class="ped-nome">${p.cliente_nome}</div>
-          <div class="ped-tel">${p.cliente_telefone || ''}</div>
+          <div class="ped-nome">${esc(p.cliente_nome)}</div>
+          <div class="ped-tel">${esc(p.cliente_telefone || '')}</div>
         </div>
         <span class="ped-id">#${p.numero_pedido || '?'}</span>
       </div>
@@ -3460,7 +3604,7 @@ function renderPedidos(lista) {
       ${p.data_entrega ? `<div style="font-size:0.8rem;color:var(--text3)">📅 Entrega: <b>${formatarData(p.data_entrega)}</b></div>` : ''}
       <div class="ped-row-bottom">
         ${statusBadge} ${pagoBadge}
-        <span class="ped-total">R$ ${total.toFixed(2)}</span>
+        <span class="ped-total">R$ ${brl(total)}</span>
       </div>
       <div class="ped-actions">
         <button class="btn btn-secondary btn-sm" onclick="verPedido('${p.id}')">👁️ Ver</button>
@@ -3586,7 +3730,7 @@ function onBlurPickerBusca(inp) {
     wrap.querySelector('.pir-picker-panel').style.display = 'none';
     const id = wrap.querySelector('.pir-receita').value;
     const r = DB.receitas.find(x => String(x.id) === String(id));
-    inp.value = r ? r.nome : '';
+    inp.value = r ? r.nome : (id ? '(receita removida)' : '');
   }, 160);
 }
 
@@ -3614,7 +3758,7 @@ function _renderPickerReceita(wrap, texto, catAtiva) {
   const catsEl = wrap.querySelector('.pir-picker-cats');
   const cats = [...new Set(DB.receitas.map(r => r.categoria).filter(Boolean))].sort();
   catsEl.innerHTML = `<button class="pir-picker-cat ativo" data-cat="" onclick="setCatPickerReceita(this)">Todas</button>` +
-    cats.map(c => `<button class="pir-picker-cat" data-cat="${c}" onclick="setCatPickerReceita(this)">${CAT_ICONS[c]||'🍰'} ${c}</button>`).join('');
+    cats.map(c => `<button class="pir-picker-cat" data-cat="${esc(c)}" onclick="setCatPickerReceita(this)">${esc(nomeCategoria(c))}</button>`).join('');
   _renderPickerLista(wrap, texto, catAtiva);
 }
 
@@ -3633,9 +3777,9 @@ function _renderPickerLista(wrap, texto, catAtiva) {
   listaEl.innerHTML = rec.map(r => {
     const _ru = r.rendimento_unidade || 'un';
     const _rl = _ru==='g' ? `${r.rendimento}g` : _ru==='kg' ? `${r.rendimento}kg` : r.rendimento>1 ? `${r.rendimento} un` : '';
-    const sub = [r.categoria ? `${CAT_ICONS[r.categoria]||'🍰'} ${r.categoria}` : '', _rl ? `rende ${_rl}` : ''].filter(Boolean).join(' · ');
+    const sub = [r.categoria ? esc(nomeCategoria(r.categoria)) : '', _rl ? `rende ${_rl}` : ''].filter(Boolean).join(' · ');
     return `<div class="pir-picker-item" data-id="${r.id}" onclick="selecionarReceitaPicker(this)">
-      <div>${r.nome}</div>
+      <div>${esc(r.nome)}</div>
       ${sub ? `<div class="pir-picker-item-sub">${sub}</div>` : ''}
     </div>`;
   }).join('');
@@ -3756,13 +3900,16 @@ function atualizarLinhaPedido(row, resetCobrado) {
     ? fatorPesoReceita(parseInt(row.querySelector('.pir-peso').value) || 0, r)
     : fatorAro(row.querySelector('.pir-aro').value);
   const sugerido = precoSugeridoEscalado(r, null, fator);
-  sugEl.textContent = 'R$ ' + sugerido.toFixed(2);
+  sugEl.textContent = 'R$ ' + brl(sugerido);
   if (resetCobrado) cobEl.value = sugerido > 0 ? sugerido.toFixed(2) : '';
 }
 
 // ──────────────────────────────────────────
 //  PEDIDO — INSUMOS (linha dinâmica)
 // ──────────────────────────────────────────
+const MARKUP_INSUMO    = 1.5; // cobrar = custo × 1.5
+const MARKUP_ADICIONAL = 2;   // cobrar = custo × 2
+
 function addLinhaInsumoPedido() {
   const div = document.createElement('div');
   div.className = 'pedido-insumo-row';
@@ -3770,7 +3917,7 @@ function addLinhaInsumoPedido() {
     <div class="pis-line1">
       <select class="form-select pis-insumo" style="font-size:0.85rem;padding:9px" onchange="onChangePedidoInsumo(this)">
         <option value="">Insumo...</option>
-        ${DB.insumos.map(i => `<option value="${i.id}">${i.nome}</option>`).join('')}
+        ${DB.insumos.map(i => `<option value="${i.id}">${esc(i.nome)}</option>`).join('')}
       </select>
       <button class="btn btn-danger btn-sm btn-icon" onclick="this.closest('.pedido-insumo-row').remove(); calcularTotalPedidoForm()">✕</button>
     </div>
@@ -3788,7 +3935,7 @@ function addLinhaInsumoPedido() {
       <div>
         <label>💰 Cobrar</label>
         <input type="number" class="pis-cobrado-input pis-cobrado" placeholder="0,00" step="0.01"
-          oninput="this.closest('.pedido-insumo-row').dataset.cobradoTouched='true'; calcularTotalPedidoForm()">
+          oninput="this.closest('.pedido-insumo-row').dataset.cobradoTouched=String(this.value !== ''); calcularTotalPedidoForm()">
       </div>
     </div>
   `;
@@ -3824,10 +3971,10 @@ function atualizarLinhaInsumoPedido(row, forceResetCobrado) {
   unEl.textContent = ins.unidade || 'un';
   const custoUnit = (ins.qtd_embalagem > 0) ? (ins.preco / ins.qtd_embalagem) : 0;
   const custoTotal = custoUnit * qtd;
-  cusEl.textContent = 'R$ ' + custoTotal.toFixed(2);
+  cusEl.textContent = 'R$ ' + brl(custoTotal);
   // Auto-atualiza "Cobrar" se: forçado OU usuário ainda não editou manualmente
-  if (forceResetCobrado || !touched) {
-    cobEl.value = custoTotal > 0 ? (custoTotal * 1.5).toFixed(2) : '';
+  if (forceResetCobrado || (!touched && document.activeElement !== cobEl)) {
+    cobEl.value = custoTotal > 0 ? (custoTotal * MARKUP_INSUMO).toFixed(2) : '';
   }
 }
 
@@ -3836,9 +3983,10 @@ function atualizarLinhaInsumoPedido(row, forceResetCobrado) {
 //  Adicionais são INGREDIENTES marcados como pode_ser_adicional=true.
 //  Não escalam pelo aro (qtd é manual).
 // ──────────────────────────────────────────
-function addLinhaAdicionalPedido() {
-  const adicionaisDisponiveis = DB.ingredientes.filter(i => i.pode_ser_adicional);
-  if (adicionaisDisponiveis.length === 0) {
+// idSalvo: ao editar, mantém na lista o ingrediente já usado mesmo que tenha sido desmarcado
+function addLinhaAdicionalPedido(idSalvo) {
+  const adicionaisDisponiveis = DB.ingredientes.filter(i => i.pode_ser_adicional || String(i.id) === String(idSalvo));
+  if (adicionaisDisponiveis.length === 0 && !idSalvo) {
     toast('Nenhum ingrediente está marcado como adicional. Marque na edição do ingrediente.', 'error');
     return;
   }
@@ -3848,7 +3996,7 @@ function addLinhaAdicionalPedido() {
     <div class="pis-line1">
       <select class="form-select pad-ingrediente" style="font-size:0.85rem;padding:9px" onchange="onChangePedidoAdicional(this)">
         <option value="">Adicional...</option>
-        ${adicionaisDisponiveis.map(i => `<option value="${i.id}">${i.nome}</option>`).join('')}
+        ${adicionaisDisponiveis.map(i => `<option value="${i.id}">${esc(i.nome)}</option>`).join('')}
       </select>
       <button class="btn btn-danger btn-sm btn-icon" onclick="this.closest('.pedido-adicional-row').remove(); calcularTotalPedidoForm()">✕</button>
     </div>
@@ -3866,7 +4014,7 @@ function addLinhaAdicionalPedido() {
       <div>
         <label>💰 Cobrar</label>
         <input type="number" class="pis-cobrado-input pad-cobrado" placeholder="0,00" step="0.01"
-          oninput="this.closest('.pedido-adicional-row').dataset.cobradoTouched='true'; calcularTotalPedidoForm()">
+          oninput="this.closest('.pedido-adicional-row').dataset.cobradoTouched=String(this.value !== ''); calcularTotalPedidoForm()">
       </div>
     </div>
   `;
@@ -3901,9 +4049,9 @@ function atualizarLinhaAdicionalPedido(row, forceResetCobrado) {
   unEl.textContent = ing.unidade || 'un';
   const custoUnit = (ing.qtd_embalagem > 0) ? (ing.preco / ing.qtd_embalagem) : 0;
   const custoTotal = custoUnit * qtd;
-  cusEl.textContent = 'R$ ' + custoTotal.toFixed(2);
-  if (forceResetCobrado || !touched) {
-    cobEl.value = custoTotal > 0 ? (custoTotal * 2).toFixed(2) : '';
+  cusEl.textContent = 'R$ ' + brl(custoTotal);
+  if (forceResetCobrado || (!touched && document.activeElement !== cobEl)) {
+    cobEl.value = custoTotal > 0 ? (custoTotal * MARKUP_ADICIONAL).toFixed(2) : '';
   }
 }
 
@@ -3951,6 +4099,7 @@ function calcularTotalPedidoForm() {
       // Limpa indicador de margem se receita não selecionada
       const mEl = row.querySelector('.pir-margem-val');
       if (mEl) { mEl.textContent = '—'; mEl.style.color = 'var(--text3)'; }
+      if (id && parseFloat(cobInput.value) > 0) { total += parseFloat(cobInput.value) * qtdSolicitada; totalQtdSolicitada += qtdSolicitada; }
       return;
     }
 
@@ -3962,11 +4111,7 @@ function calcularTotalPedidoForm() {
     const precoCobrado = parseFloat(cobInput.value);
     const precoUnitario = (!isNaN(precoCobrado) && precoCobrado > 0) ? precoCobrado : sugerido;
 
-    const rendimento = parseInt(r.rendimento) || 1;
-
-    // Calculo de receitas necessarias
-    const receitasNecessarias = Math.ceil(qtdSolicitada / rendimento);
-    const producaoTotal = receitasNecessarias * rendimento;
+    const prod = calcularProducao(qtdSolicitada, r, fator);
 
     // Preco baseado na quantidade SOLICITADA (nao na producao) + preço cobrado real
     total += precoUnitario * qtdSolicitada;
@@ -3992,7 +4137,7 @@ function calcularTotalPedidoForm() {
     (r.ingredientes || []).forEach(ri => {
       const ing = DB.ingredientes.find(x => String(x.id) === String(ri.id));
       if (!ing) return;
-      const qtdNecessaria = (parseFloat(ri.quantidade) || 0) * receitasNecessarias * fator;
+      const qtdNecessaria = (parseFloat(ri.quantidade) || 0) * prod.mult;
       ingredientes.push({ nome: ing.nome, qtd: qtdNecessaria, unidade: ing.unidade || '' });
     });
 
@@ -4001,10 +4146,7 @@ function calcularTotalPedidoForm() {
       nome: r.nome,
       aro:  modoAtivo === 'aro'  ? (row.querySelector('.pir-aro').value  || null) : null,
       peso: modoAtivo === 'peso' ? (parseInt(row.querySelector('.pir-peso').value) || null) : null,
-      qtdSolicitada,
-      receitasNecessarias,
-      producaoTotal,
-      rendimento,
+      prod,
       ingredientes
     });
   });
@@ -4019,11 +4161,12 @@ function calcularTotalPedidoForm() {
       // Mantém a linha mas limpa custo
       const cusEl = row.querySelector('.pis-custo');
       if (cusEl) cusEl.textContent = 'R$ 0,00';
+      if (insId && qtd > 0 && cobVal > 0) total += cobVal; // item removido do cadastro
       return;
     }
     // Atualiza UI da linha (unidade e custo) sem resetar cobrado
     atualizarLinhaInsumoPedido(row, /*resetCobrado=*/false);
-    const precoCobrado = (!isNaN(cobVal) && cobVal > 0) ? cobVal : 0;
+    const precoCobrado = cobVal >= 0 ? cobVal : (ins.preco / (ins.qtd_embalagem || 1)) * qtd * MARKUP_INSUMO;
     total += precoCobrado;
     insumosPedido.push({ nome: ins.nome, qtd, unidade: ins.unidade || 'un' });
   });
@@ -4037,10 +4180,11 @@ function calcularTotalPedidoForm() {
     if (!ing || qtd <= 0) {
       const cusEl = row.querySelector('.pad-custo');
       if (cusEl) cusEl.textContent = 'R$ 0,00';
+      if (ingId && qtd > 0 && cobVal > 0) total += cobVal; // item removido do cadastro
       return;
     }
     atualizarLinhaAdicionalPedido(row, /*forceResetCobrado=*/false);
-    const precoCobrado = (!isNaN(cobVal) && cobVal > 0) ? cobVal : 0;
+    const precoCobrado = cobVal >= 0 ? cobVal : (ing.preco / (ing.qtd_embalagem || 1)) * qtd * MARKUP_ADICIONAL;
     total += precoCobrado;
     adicionaisPedido.push({ nome: ing.nome, qtd, unidade: ing.unidade || 'un' });
   });
@@ -4059,15 +4203,15 @@ function calcularTotalPedidoForm() {
     if (descRs > 0) {
       const tipo = document.getElementById('ped-desconto-tipo')?.value || 'fixo';
       const valDigitado = parseFloat(document.getElementById('ped-desconto-valor')?.value) || 0;
-      const subtxt = tipo === 'percentual' ? ` (${valDigitado.toFixed(0)}%)` : '';
-      elDescInfo.innerHTML = `<span style="color:var(--accent);font-weight:600">✓ Desconto aplicado: -R$ ${descRs.toFixed(2)}${subtxt}</span>`;
+      const subtxt = tipo === 'percentual' ? ` (${formatarNumero(valDigitado)}%)` : '';
+      elDescInfo.innerHTML = `<span style="color:var(--accent);font-weight:600">✓ Desconto aplicado: -R$ ${brl(descRs)}${subtxt}</span>`;
     } else {
       elDescInfo.textContent = '';
     }
   }
 
   // Atualizar total
-  document.getElementById('ped-total-display').textContent = 'R$ ' + totalComDesconto.toFixed(2);
+  document.getElementById('ped-total-display').textContent = 'R$ ' + brl(totalComDesconto);
 
   // Atualizar resumo de quantidade
   const resumoEl = document.getElementById('ped-resumo-qtd');
@@ -4089,18 +4233,18 @@ function calcularTotalPedidoForm() {
           : p.aro ? ` <span style="font-size:0.72rem;color:var(--accent);font-weight:600">📐 Aro ${p.aro}</span>` : '';
         return `
         <div style="padding:10px 0;border-bottom:1px solid var(--border)">
-          <div style="font-weight:600;color:var(--text1);font-size:0.95rem">${p.nome}${aroBadge}</div>
+          <div style="font-weight:600;color:var(--text);font-size:0.95rem">${esc(p.nome)}${aroBadge}</div>
           <div style="display:flex;gap:16px;margin-top:4px;flex-wrap:wrap;font-size:0.8rem;color:var(--text2)">
-            <span>${p.receitasNecessarias} receita(s)</span>
-            <span>${p.producaoTotal} un. produzidas</span>
-            ${p.producaoTotal > p.qtdSolicitada ? `<span style="color:var(--yellow-dark)">+${p.producaoTotal - p.qtdSolicitada} sobra(s)</span>` : ''}
+            <span>${formatarNumero(p.prod.lotes)} receita(s)</span>
+            <span>${formatarNumero(p.prod.total)} ${p.prod.unidade} produzidas</span>
+            ${p.prod.sobra > 0 ? `<span style="color:var(--yellow)">+${p.prod.sobra} sobra(s)</span>` : ''}
           </div>
           ${temItens ? `
           <div style="margin-top:8px;padding:8px;background:var(--bg);border-radius:6px">
-            <div style="font-size:0.75rem;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase">Ingredientes necessarios:</div>
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase">Ingredientes necessários:</div>
             ${p.ingredientes.map(i => `
               <div style="display:flex;justify-content:space-between;padding:2px 0;font-size:0.8rem">
-                <span>${i.nome}</span>
+                <span>${esc(i.nome)}</span>
                 <span style="font-weight:500">${formatarNumero(i.qtd)} ${i.unidade}</span>
               </div>
             `).join('')}
@@ -4111,11 +4255,11 @@ function calcularTotalPedidoForm() {
 
       const blocoInsumos = insumosPedido.length > 0 ? `
         <div style="padding:10px 0;border-bottom:1px solid var(--border)">
-          <div style="font-weight:600;color:var(--text1);font-size:0.95rem">📦 Insumos do pedido</div>
+          <div style="font-weight:600;color:var(--text);font-size:0.95rem">📦 Insumos do pedido</div>
           <div style="margin-top:8px;padding:8px;background:var(--bg);border-radius:6px">
             ${insumosPedido.map(i => `
               <div style="display:flex;justify-content:space-between;padding:2px 0;font-size:0.8rem">
-                <span>${i.nome}</span>
+                <span>${esc(i.nome)}</span>
                 <span style="font-weight:500">${formatarNumero(i.qtd)} ${i.unidade}</span>
               </div>
             `).join('')}
@@ -4124,11 +4268,11 @@ function calcularTotalPedidoForm() {
 
       const blocoAdicionais = adicionaisPedido.length > 0 ? `
         <div style="padding:10px 0">
-          <div style="font-weight:600;color:var(--text1);font-size:0.95rem">🍓 Adicionais do pedido</div>
+          <div style="font-weight:600;color:var(--text);font-size:0.95rem">🍓 Adicionais do pedido</div>
           <div style="margin-top:8px;padding:8px;background:var(--bg);border-radius:6px">
             ${adicionaisPedido.map(i => `
               <div style="display:flex;justify-content:space-between;padding:2px 0;font-size:0.8rem">
-                <span>${i.nome}</span>
+                <span>${esc(i.nome)}</span>
                 <span style="font-weight:500">${formatarNumero(i.qtd)} ${i.unidade}</span>
               </div>
             `).join('')}
@@ -4159,8 +4303,8 @@ function abrirModalPedido() {
   ['ped-cliente','ped-telefone','ped-endereco','ped-preferencias','ped-obs'].forEach(id =>
     document.getElementById(id).value = ''
   );
-  document.getElementById('ped-data-pedido').value  = new Date().toISOString().split('T')[0];
-  document.getElementById('ped-data-entrega').value = new Date().toISOString().split('T')[0];
+  document.getElementById('ped-data-pedido').value  = hojeISO();
+  document.getElementById('ped-data-entrega').value = hojeISO();
   document.getElementById('ped-status').value       = 'orcamento';
   // Resetar boxes de producao e ingredientes
   document.getElementById('ped-producao-box').style.display = 'none';
@@ -4173,6 +4317,8 @@ function abrirModalPedido() {
   document.getElementById('ped-adicionais-lista').innerHTML = '';
   document.getElementById('ped-total-display').textContent = 'R$ 0,00';
   document.getElementById('ped-orcamento-text').value  = '';
+  document.getElementById('cli-sugestoes').style.display = 'none';
+  _autoFill = null;
   // Reset desconto
   if (document.getElementById('ped-desconto-valor'))    document.getElementById('ped-desconto-valor').value = '';
   if (document.getElementById('ped-desconto-motivo'))   document.getElementById('ped-desconto-motivo').value = '';
@@ -4180,6 +4326,12 @@ function abrirModalPedido() {
   if (document.getElementById('ped-desconto-rs'))       document.getElementById('ped-desconto-rs').value = '0';
   setDescontoTipo('fixo');
   document.getElementById('modal-pedido').classList.remove('hidden');
+}
+
+// Seleciona o item; se ele foi deletado do cadastro, mantém a linha em vez de perdê-la ao salvar
+function selecionarItemSalvo(sel, id) {
+  if (![...sel.options].some(o => o.value === String(id))) sel.add(new Option('(item removido)', id));
+  sel.value = id;
 }
 
 function editarPedido(id) {
@@ -4207,7 +4359,7 @@ function editarPedido(id) {
     const linha  = linhas[linhas.length - 1];
     linha.querySelector('.pir-receita').value = item.receita_id;
     const _recEd = DB.receitas.find(x => String(x.id) === String(item.receita_id));
-    if (_recEd) linha.querySelector('.pir-busca').value = _recEd.nome;
+    linha.querySelector('.pir-busca').value = _recEd ? _recEd.nome : '(receita removida)';
     linha.querySelector('.pir-qtd').value     = item.quantidade;
     if (item.peso) {
       // Modo peso
@@ -4227,9 +4379,8 @@ function editarPedido(id) {
       cobInp.value = parseFloat(item.preco_cobrado).toFixed(2);
     } else if (!cobInp.value) {
       // Pedido antigo sem preco_cobrado: usa sugerido como fallback
-      const sug = linha.querySelector('.pir-sugerido').textContent.replace(/[R$\s\.]/g, '').replace(',', '.');
-      const v = parseFloat(sug);
-      if (!isNaN(v) && v > 0) cobInp.value = v.toFixed(2);
+      const v = _recEd ? precoSugeridoEscalado(_recEd, null, fatorItem(item, _recEd)) : 0;
+      if (v > 0) cobInp.value = v.toFixed(2);
     }
     // Configura tooltip e título do qtd se receita encontrada
     const r = DB.receitas.find(x => String(x.id) === String(item.receita_id));
@@ -4246,7 +4397,7 @@ function editarPedido(id) {
     addLinhaInsumoPedido();
     const linhas = document.querySelectorAll('#ped-insumos-lista .pedido-insumo-row');
     const linha  = linhas[linhas.length - 1];
-    linha.querySelector('.pis-insumo').value = item.insumo_id;
+    selecionarItemSalvo(linha.querySelector('.pis-insumo'), item.insumo_id);
     linha.querySelector('.pis-qtd').value    = item.quantidade;
     // Atualiza unidade/custo (sem forçar reset do cobrado)
     atualizarLinhaInsumoPedido(linha, /*forceResetCobrado=*/false);
@@ -4254,13 +4405,13 @@ function editarPedido(id) {
     if (item.preco_cobrado !== null && item.preco_cobrado !== undefined && !isNaN(item.preco_cobrado)) {
       const valorSalvo = parseFloat(item.preco_cobrado);
       cobInp.value = valorSalvo.toFixed(2);
-      // Se o valor salvo difere do custo calculado, marca como editado manualmente
+      // Se o valor salvo difere do automático (custo × markup), marca como editado manualmente
       // (assim mexer na qtd não sobrescreve o valor manual da usuária)
       const ins = DB.insumos.find(x => String(x.id) === String(item.insumo_id));
       const custoCalc = (ins && ins.qtd_embalagem > 0)
         ? (ins.preco / ins.qtd_embalagem) * (item.quantidade || 0)
         : 0;
-      if (Math.abs(valorSalvo - custoCalc) > 0.005) {
+      if (Math.abs(valorSalvo - custoCalc * MARKUP_INSUMO) > 0.0051) {
         linha.dataset.cobradoTouched = 'true';
       }
     }
@@ -4268,11 +4419,11 @@ function editarPedido(id) {
 
   // Carregar adicionais do pedido
   (p.adicionais_pedido || []).forEach(item => {
-    addLinhaAdicionalPedido();
+    addLinhaAdicionalPedido(item.ingrediente_id);
     const linhas = document.querySelectorAll('#ped-adicionais-lista .pedido-adicional-row');
     const linha  = linhas[linhas.length - 1];
     if (!linha) return; // Pode ser null se nenhum ingrediente for marcado como adicional
-    linha.querySelector('.pad-ingrediente').value = item.ingrediente_id;
+    selecionarItemSalvo(linha.querySelector('.pad-ingrediente'), item.ingrediente_id);
     linha.querySelector('.pad-qtd').value         = item.quantidade;
     atualizarLinhaAdicionalPedido(linha, /*forceResetCobrado=*/false);
     const cobInp = linha.querySelector('.pad-cobrado');
@@ -4283,11 +4434,15 @@ function editarPedido(id) {
       const custoCalc = (ing && ing.qtd_embalagem > 0)
         ? (ing.preco / ing.qtd_embalagem) * (item.quantidade || 0)
         : 0;
-      if (Math.abs(valorSalvo - custoCalc) > 0.005) {
+      if (Math.abs(valorSalvo - custoCalc * MARKUP_ADICIONAL) > 0.0051) {
         linha.dataset.cobradoTouched = 'true';
       }
     }
   });
+
+  document.getElementById('ped-orcamento-text').value = ''; // não herdar o texto de outro pedido
+  document.getElementById('cli-sugestoes').style.display = 'none';
+  _autoFill = null;
 
   // Carregar desconto salvo
   const elDescVal    = document.getElementById('ped-desconto-valor');
@@ -4375,7 +4530,7 @@ function gerarSnapshotCusto(itens, insumosPedido, adicionaisPedido) {
     if (qtd <= 0) return;
     const custoUnit = ins.preco / ins.qtd_embalagem;
     const custo     = custoUnit * qtd;
-    const precoUnit = (typeof item.preco_cobrado === 'number' && item.preco_cobrado > 0)
+    const precoUnit = typeof item.preco_cobrado === 'number'
       ? item.preco_cobrado
       : custo;
     const lucro     = precoUnit - custo;
@@ -4412,7 +4567,7 @@ function gerarSnapshotCusto(itens, insumosPedido, adicionaisPedido) {
     if (qtd <= 0) return;
     const custoUnit = ing.preco / ing.qtd_embalagem;
     const custo     = custoUnit * qtd;
-    const precoUnit = (typeof item.preco_cobrado === 'number' && item.preco_cobrado > 0)
+    const precoUnit = typeof item.preco_cobrado === 'number'
       ? item.preco_cobrado
       : custo;
     const lucro     = precoUnit - custo;
@@ -4474,7 +4629,11 @@ async function salvarPedido() {
   const telefone = document.getElementById('ped-telefone').value.trim();
   if (!nome) { toast('Informe o nome do cliente!', 'error'); return; }
 
+  const dataEntrega = document.getElementById('ped-data-entrega').value;
+  if (!dataEntrega) { toast('Informe a data de entrega!', 'error'); return; }
+
   const itens = [];
+  let pesoFaltando = false;
   document.querySelectorAll('#ped-itens-lista .pedido-item-row').forEach(row => {
     const id      = row.querySelector('.pir-receita').value;
     const porcoes = parseInt(row.querySelector('.pir-qtd').value) || 1;
@@ -4483,6 +4642,7 @@ async function salvarPedido() {
       const modoAtivo = row.querySelector('.pir-modo-btn.active')?.dataset.modo || 'aro';
       const aro  = modoAtivo === 'aro'  ? (row.querySelector('.pir-aro').value  === '' ? null : parseInt(row.querySelector('.pir-aro').value))  : null;
       const peso = modoAtivo === 'peso' ? (row.querySelector('.pir-peso').value === '' ? null : parseInt(row.querySelector('.pir-peso').value)) : null;
+      if (modoAtivo === 'peso' && !(peso > 0)) pesoFaltando = true;
       const r     = DB.receitas.find(x => String(x.id) === String(id));
       const fator = modoAtivo === 'peso' ? fatorPesoReceita(peso, r) : fatorAro(aro);
       const precoCobrado = (!isNaN(cobVal) && cobVal > 0)
@@ -4499,6 +4659,8 @@ async function salvarPedido() {
     }
   });
 
+  if (pesoFaltando) { toast('Informe o peso (g) do item marcado como Peso!', 'error'); return; }
+
   // Coletar insumos do pedido (selecionados manualmente)
   const insumos_pedido = [];
   document.querySelectorAll('#ped-insumos-lista .pedido-insumo-row').forEach(row => {
@@ -4510,7 +4672,7 @@ async function salvarPedido() {
       const custoUnit = (ins && ins.qtd_embalagem > 0) ? (ins.preco / ins.qtd_embalagem) : 0;
       const custoCalc = custoUnit * qtd;
       // Default: cobrar = custo × 1.5 (50% markup) se usuário não preencheu
-      const precoCobrado = (!isNaN(cobVal) && cobVal > 0) ? cobVal : (custoCalc * 1.5);
+      const precoCobrado = cobVal >= 0 ? cobVal : (custoCalc * MARKUP_INSUMO);
       insumos_pedido.push({
         insumo_id:     insId,
         quantidade:    qtd,
@@ -4529,7 +4691,7 @@ async function salvarPedido() {
       const ing = DB.ingredientes.find(x => String(x.id) === String(ingId));
       const custoUnit = (ing && ing.qtd_embalagem > 0) ? (ing.preco / ing.qtd_embalagem) : 0;
       const custoCalc = custoUnit * qtd;
-      const precoCobrado = (!isNaN(cobVal) && cobVal > 0) ? cobVal : (custoCalc * 2);
+      const precoCobrado = cobVal >= 0 ? cobVal : (custoCalc * MARKUP_ADICIONAL);
       adicionais_pedido.push({
         ingrediente_id: ingId,
         quantidade:     qtd,
@@ -4537,6 +4699,8 @@ async function salvarPedido() {
       });
     }
   });
+
+  if (!itens.length && !insumos_pedido.length && !adicionais_pedido.length) { toast('Adicione pelo menos um item ao pedido!', 'error'); return; }
 
   const editId = document.getElementById('ped-edit-id').value;
   const status = document.getElementById('ped-status').value;
@@ -4552,8 +4716,8 @@ async function salvarPedido() {
     cliente_nome:     nome,
     cliente_telefone: telefone,
     endereco:         document.getElementById('ped-endereco').value.trim(),
-    data_pedido:      document.getElementById('ped-data-pedido').value,
-    data_entrega:     document.getElementById('ped-data-entrega').value,
+    data_pedido:      document.getElementById('ped-data-pedido').value || null,
+    data_entrega:     dataEntrega,
     status,
     pago,
     forma_pagamento:  document.getElementById('ped-pagamento').value,
@@ -4566,9 +4730,7 @@ async function salvarPedido() {
     desconto_valor_original: descontoOrig > 0 ? descontoOrig : null,
     desconto_motivo:         descontoMotivo || null
   };
-  // Detecta transição orcamento → efetuado (pra descontar estoque mais abaixo)
   const pedidoAnterior = editId ? DB.pedidos.find(x => String(x.id) === String(editId)) : null;
-  const eraOrcamento   = pedidoAnterior?.status === 'orcamento';
   // Snapshot é regenerado SEMPRE que o pedido for/continuar efetuado.
   // Isso garante que edições em pedidos já efetuados (preço, qtd, aro, insumo)
   // sejam refletidas no card, no Ver, e no dashboard/CMV/margem.
@@ -4588,30 +4750,39 @@ async function salvarPedido() {
     payload.custo_total_snapshot = null;
   }
 
+  // Estoque: calcula a baixa agora (fica anotada no pedido) e grava só depois do pedido salvo
+  const baixa = planejarBaixaEstoque(payload, pedidoAnterior);
+  if (baixa.registro) payload.custo_snapshot.push(baixa.registro);
+
   if (editId) {
     if (supabase) {
       try { await sbUpdate('pedidos', 'id=eq.'+editId, payload); } catch(e) { toast('Erro: ' + e.message, 'error'); return; }
     }
     const idx = DB.pedidos.findIndex(x => String(x.id) === String(editId));
     DB.pedidos[idx] = { ...DB.pedidos[idx], ...payload };
-    if (eraOrcamento && status === 'efetuado') descontarEstoquePedido(DB.pedidos[idx]);
   } else {
     payload.numero_pedido = gerarIdPedido();
     if (supabase) {
       try {
-        const _r = await sbInsert('pedidos', [payload]).then(r=>Array.isArray(r)?r[0]:r);
+        const inserir = () => sbInsert('pedidos', [payload]).then(r=>Array.isArray(r)?r[0]:r);
+        const _r = await inserir().catch(async e => {
+          if (!/duplicate key/i.test(e.message)) throw e;
+          // Outro aparelho já usou esse número: pega o próximo livre no banco
+          payload.numero_pedido = gerarIdPedido(await sbSelect('pedidos', 'select=numero_pedido&order=id.asc'));
+          return inserir();
+        });
         const _row = Array.isArray(_r) ? _r[0] : _r;
-        if (_row && _row.id) payload.id = _row.id;
+        if (_row && _row.id) Object.assign(payload, _row);
       } catch(e) { toast('Erro: ' + e.message, 'error'); return; }
     } else {
       payload.id = Date.now();
     }
     DB.pedidos.unshift(payload);
-    if (status === 'efetuado') descontarEstoquePedido(payload);
   }
 
-  await salvarCliente({ nome, telefone, preferencias: payload.preferencias });
-  renderPedidos();
+  await aplicarBaixaEstoque(baixa);
+  await salvarCliente({ nome, telefone, preferencias: payload.preferencias, endereco: payload.endereco });
+  atualizarPedidosUI();
   atualizarDashboard();
   if (currentEstoqueTab === 'receita') renderEstoque();
   fecharModal('modal-pedido');
@@ -4619,12 +4790,17 @@ async function salvarPedido() {
 }
 
 async function deletarPedido(id) {
-  if (!(await confirmDialog('Tem certeza que deseja deletar este pedido?<br><br>Esta ação não pode ser desfeita.', 'Deletar pedido'))) return;
+  const pedido = DB.pedidos.find(x => String(x.id) === String(id));
+  // Só devolve ao estoque se a entrega ainda não passou (senão já foi produzido)
+  const devolver = pedido && registroBaixa(pedido) && pedido.data_entrega >= hojeISO();
+  const avisoEst = devolver ? '<br><br>O que foi baixado do estoque será devolvido.' : '';
+  if (!(await confirmDialog(`Tem certeza que deseja deletar este pedido?${avisoEst}<br><br>Esta ação não pode ser desfeita.`, 'Deletar pedido'))) return;
   if (supabase) {
     try { await sbDelete('pedidos', 'id=eq.'+id); } catch(e) { toast('Erro: ' + e.message, 'error'); return; }
   }
   DB.pedidos = DB.pedidos.filter(x => String(x.id) !== String(id));
-  renderPedidos();
+  if (devolver) await aplicarBaixaEstoque(planejarBaixaEstoque({ status: 'orcamento' }, pedido));
+  atualizarPedidosUI();
   atualizarDashboard();
   if (currentEstoqueTab === 'receita') renderEstoque();
   toast('Pedido removido.', 'success');
@@ -4634,6 +4810,7 @@ function verPedido(id) {
   const p = DB.pedidos.find(x => String(x.id) === String(id));
   if (!p) return;
   const total = calcularTotalPedido(p);
+  const descontoRs = calcularTotalPedido({ ...p, desconto_valor_original: 0 }) - total;
   const custo = calcularCustoPedido(p);
   const lucro = total - custo;
   const margem = total > 0 ? lucro / total : null;
@@ -4643,20 +4820,19 @@ function verPedido(id) {
   const ingredientesAgg = {}; // chave: nome|unidade → { nome, qtd, unidade }
 
   // Pra cada item: receita, custo unitário, lucro, margem
-  const linhasItens = (p.itens || []).map(i => {
+  const linhasItens = (p.itens || []).map((i, idx) => {
+    const snap = snapshotDoItem(p, idx);
     const r   = DB.receitas.find(x => String(x.id) === String(i.receita_id));
-    if (!r) return `<div class="mercado-item"><span>? ×${i.quantidade}</span><span>—</span></div>`;
+    if (!r) return `<div class="mercado-item"><span>${esc(snap?.nome || '(receita removida)')} ×${i.quantidade}</span><span>R$ ${brl(((snap?.preco_unitario ?? i.preco_cobrado ?? 0) * (i.quantidade || 1)))}</span></div>`;
     const aro = (i.aro !== null && i.aro !== undefined) ? i.aro : null;
     const fator = fatorItem(i, r);
-    // Só usa snapshot se pedido efetuado; senão calcula dinâmico (com aro/peso)
-    const usarSnap = p.status === 'efetuado' && Array.isArray(p.itens_snapshot) && p.itens_snapshot.length > 0;
-    const snap = usarSnap ? p.itens_snapshot.find(s => String(s.receita_id) === String(i.receita_id)) : null;
+    // Preço vem do snapshot se efetuado; senão calcula dinâmico (com aro/peso)
     const precoUnit  = snap
       ? snap.preco_unitario
       : ((typeof i.preco_cobrado === 'number' && i.preco_cobrado > 0)
           ? i.preco_cobrado
           : precoSugeridoEscalado(r, null, fator));
-    const custoUnit  = snap ? snap.custo_unitario : calcularCustoUnitarioEscalado(r, null, fator);
+    const custoUnit  = calcularCustoUnitarioEscalado(r, null, fator); // preços atuais, igual ao CMV total
     const qtd        = i.quantidade;
     const recItem    = precoUnit * qtd;
     const custoItem  = custoUnit * qtd;
@@ -4669,12 +4845,11 @@ function verPedido(id) {
     const cobrouDiferente = !snap && sugAtual > 0 && Math.abs(precoUnit - sugAtual) > 0.005;
 
     // Agregar ingredientes deste item pra produção (escalados pelo aro)
-    const rendimento = r.rendimento || 1;
-    const receitasNecessarias = Math.ceil(qtd / rendimento);
+    const prod = calcularProducao(qtd, r, fator);
     (r.ingredientes || []).forEach(ri => {
       const ing = DB.ingredientes.find(x => String(x.id) === String(ri.id));
       if (!ing) return;
-      const qtdNec = (parseFloat(ri.quantidade) || 0) * receitasNecessarias * fator;
+      const qtdNec = (parseFloat(ri.quantidade) || 0) * prod.mult;
       const k = ing.nome + '|' + (ing.unidade || '');
       if (!ingredientesAgg[k]) ingredientesAgg[k] = { nome: ing.nome, qtd: 0, unidade: ing.unidade || '' };
       ingredientesAgg[k].qtd += qtdNec;
@@ -4686,17 +4861,17 @@ function verPedido(id) {
 
     return `<div style="border-bottom:1px solid var(--border);padding:8px 0">
       <div class="mercado-item" style="border:none;padding:0">
-        <span style="font-weight:700">${r.nome}${aroBadge} ×${qtd}</span>
-        <span style="font-weight:700;color:var(--accent)">R$ ${recItem.toFixed(2)}</span>
+        <span style="font-weight:700">${esc(r.nome)}${aroBadge} ×${qtd}</span>
+        <span style="font-weight:700;color:var(--accent)">R$ ${brl(recItem)}</span>
       </div>
       ${cobrouDiferente ? `
         <div style="font-size:0.72rem;color:var(--text3);margin-top:2px">
-          💡 Sugerido: R$ ${sugAtual.toFixed(2)} · Cobrado: R$ ${precoUnit.toFixed(2)}
+          💡 Sugerido: R$ ${brl(sugAtual)} · Cobrado: R$ ${brl(precoUnit)}
         </div>
       ` : ''}
       <div style="display:flex;gap:8px;font-size:0.75rem;color:var(--text3);margin-top:4px;flex-wrap:wrap">
-        <span>Custo: R$ ${custoItem.toFixed(2)}</span>
-        <span>Lucro: <b style="color:${lucroItem >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${lucroItem.toFixed(2)}</b></span>
+        <span>Custo: R$ ${brl(custoItem)}</span>
+        <span>Lucro: <b style="color:${lucroItem >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${brl(lucroItem)}</b></span>
         ${margemItem !== null ? `<span style="color:${seloItem.cor};font-weight:600">${seloItem.icon} ${(margemItem*100).toFixed(0)}%</span>` : ''}
       </div>
     </div>`;
@@ -4713,13 +4888,13 @@ function verPedido(id) {
     const qtd   = i.quantidade || 0;
     let custoUnit, custoItem, precoUnit;
     if (usarSnapInsumos) {
-      custoUnit  = i.custo_unitario || 0;
-      custoItem  = i.custo || 0;
+      custoUnit  = ins && ins.qtd_embalagem > 0 ? ins.preco / ins.qtd_embalagem : 0;
+      custoItem  = custoUnit * qtd;
       precoUnit  = i.preco_cobrado || 0;
     } else {
       custoUnit  = (ins && ins.qtd_embalagem > 0) ? (ins.preco / ins.qtd_embalagem) : 0;
       custoItem  = custoUnit * qtd;
-      precoUnit  = (typeof i.preco_cobrado === 'number' && i.preco_cobrado > 0) ? i.preco_cobrado : custoItem;
+      precoUnit  = typeof i.preco_cobrado === 'number' ? i.preco_cobrado : custoItem;
     }
     const lucroItem  = precoUnit - custoItem;
     const margemItem = precoUnit > 0 ? lucroItem / precoUnit : null;
@@ -4727,12 +4902,12 @@ function verPedido(id) {
 
     return `<div style="border-bottom:1px solid var(--border);padding:8px 0">
       <div class="mercado-item" style="border:none;padding:0">
-        <span style="font-weight:700">${nome} <span style="font-weight:500;color:var(--text3)">×${formatarNumero(qtd)} ${unidade}</span></span>
-        <span style="font-weight:700;color:var(--accent)">R$ ${precoUnit.toFixed(2)}</span>
+        <span style="font-weight:700">${esc(nome)} <span style="font-weight:500;color:var(--text3)">×${formatarNumero(qtd)} ${unidade}</span></span>
+        <span style="font-weight:700;color:var(--accent)">R$ ${brl(precoUnit)}</span>
       </div>
       <div style="display:flex;gap:8px;font-size:0.75rem;color:var(--text3);margin-top:4px;flex-wrap:wrap">
-        <span>Custo: R$ ${custoItem.toFixed(2)}</span>
-        <span>Lucro: <b style="color:${lucroItem >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${lucroItem.toFixed(2)}</b></span>
+        <span>Custo: R$ ${brl(custoItem)}</span>
+        <span>Lucro: <b style="color:${lucroItem >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${brl(lucroItem)}</b></span>
         ${margemItem !== null ? `<span style="color:${seloItem.cor};font-weight:600">${seloItem.icon} ${(margemItem*100).toFixed(0)}%</span>` : ''}
       </div>
     </div>`;
@@ -4749,13 +4924,13 @@ function verPedido(id) {
     const qtd   = i.quantidade || 0;
     let custoUnit, custoItem, precoUnit;
     if (usarSnapAdicionais) {
-      custoUnit  = i.custo_unitario || 0;
-      custoItem  = i.custo || 0;
+      custoUnit  = ing && ing.qtd_embalagem > 0 ? ing.preco / ing.qtd_embalagem : 0;
+      custoItem  = custoUnit * qtd;
       precoUnit  = i.preco_cobrado || 0;
     } else {
       custoUnit  = (ing && ing.qtd_embalagem > 0) ? (ing.preco / ing.qtd_embalagem) : 0;
       custoItem  = custoUnit * qtd;
-      precoUnit  = (typeof i.preco_cobrado === 'number' && i.preco_cobrado > 0) ? i.preco_cobrado : custoItem;
+      precoUnit  = typeof i.preco_cobrado === 'number' ? i.preco_cobrado : custoItem;
     }
     const lucroItem  = precoUnit - custoItem;
     const margemItem = precoUnit > 0 ? lucroItem / precoUnit : null;
@@ -4763,12 +4938,12 @@ function verPedido(id) {
 
     return `<div style="border-bottom:1px solid var(--border);padding:8px 0">
       <div class="mercado-item" style="border:none;padding:0">
-        <span style="font-weight:700">${nome} <span style="font-weight:500;color:var(--text3)">×${formatarNumero(qtd)} ${unidade}</span></span>
-        <span style="font-weight:700;color:var(--accent)">R$ ${precoUnit.toFixed(2)}</span>
+        <span style="font-weight:700">${esc(nome)} <span style="font-weight:500;color:var(--text3)">×${formatarNumero(qtd)} ${unidade}</span></span>
+        <span style="font-weight:700;color:var(--accent)">R$ ${brl(precoUnit)}</span>
       </div>
       <div style="display:flex;gap:8px;font-size:0.75rem;color:var(--text3);margin-top:4px;flex-wrap:wrap">
-        <span>Custo: R$ ${custoItem.toFixed(2)}</span>
-        <span>Lucro: <b style="color:${lucroItem >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${lucroItem.toFixed(2)}</b></span>
+        <span>Custo: R$ ${brl(custoItem)}</span>
+        <span>Lucro: <b style="color:${lucroItem >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${brl(lucroItem)}</b></span>
         ${margemItem !== null ? `<span style="color:${seloItem.cor};font-weight:600">${seloItem.icon} ${(margemItem*100).toFixed(0)}%</span>` : ''}
       </div>
     </div>`;
@@ -4783,14 +4958,14 @@ function verPedido(id) {
   document.getElementById('det-ped-title').textContent = `Pedido #${p.numero_pedido}`;
   document.getElementById('det-ped-body').innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
-      <div><div class="section-label">Cliente</div><div style="font-weight:700">${p.cliente_nome}</div></div>
-      <div><div class="section-label">Telefone</div><div>${p.cliente_telefone || '—'}</div></div>
+      <div><div class="section-label">Cliente</div><div style="font-weight:700">${esc(p.cliente_nome)}</div></div>
+      <div><div class="section-label">Telefone</div><div>${esc(p.cliente_telefone || '—')}</div></div>
       <div><div class="section-label">Entrega</div><div style="font-weight:700">${p.data_entrega ? formatarData(p.data_entrega) : '—'}</div></div>
       <div><div class="section-label">Status</div>${p.status === 'efetuado' ? '<span class="badge badge-green">✅ Efetuado</span>' : '<span class="badge badge-yellow">📋 Orçamento</span>'}</div>
       <div><div class="section-label">Pagamento</div>${p.pago ? '<span class="badge badge-green">$ Recebido</span>' : '<span class="badge badge-red">$ Pendente</span>'}</div>
-      ${p.forma_pagamento ? `<div><div class="section-label">Forma</div><div>${p.forma_pagamento}</div></div>` : ''}
-      ${p.preferencias ? `<div style="grid-column:1/-1"><div class="section-label">Preferências</div><div class="text-muted">${p.preferencias}</div></div>` : ''}
-      ${p.endereco ? `<div style="grid-column:1/-1"><div class="section-label">📍 Endereço</div><div class="text-muted">${p.endereco}</div></div>` : ''}
+      ${p.forma_pagamento ? `<div><div class="section-label">Forma</div><div>${esc({ pix:'PIX', dinheiro:'Dinheiro', cartao_credito:'Cartão de Crédito', cartao_debito:'Cartão de Débito' }[p.forma_pagamento] || p.forma_pagamento)}</div></div>` : ''}
+      ${p.preferencias ? `<div style="grid-column:1/-1"><div class="section-label">Preferências</div><div class="text-muted">${esc(p.preferencias)}</div></div>` : ''}
+      ${p.endereco ? `<div style="grid-column:1/-1"><div class="section-label">📍 Endereço</div><div class="text-muted">${esc(p.endereco)}</div></div>` : ''}
     </div>
 
     <div class="section-label">🍰 Itens</div>
@@ -4817,7 +4992,7 @@ function verPedido(id) {
       <div class="card" style="padding:12px;margin-bottom:12px">
         ${ingArr.map(i => `
           <div class="mercado-item" style="padding:4px 0;border:none">
-            <span>${i.nome}</span>
+            <span>${esc(i.nome)}</span>
             <span style="font-weight:600">${formatarNumero(i.qtd)} ${i.unidade}</span>
           </div>
         `).join('')}
@@ -4826,11 +5001,14 @@ function verPedido(id) {
 
     <div class="section-label">💰 Resumo financeiro</div>
     <div class="card" style="padding:12px;margin-bottom:12px">
-      <div class="mercado-item"><span>Receita total</span><span style="font-weight:700">R$ ${total.toFixed(2)}</span></div>
-      <div class="mercado-item"><span>Custo total (CMV)</span><span style="font-weight:700;color:var(--red)">− R$ ${custo.toFixed(2)}</span></div>
+      ${descontoRs > 0.005 ? `
+        <div class="mercado-item"><span>Subtotal</span><span>R$ ${brl(total + descontoRs)}</span></div>
+        <div class="mercado-item"><span>Desconto${p.desconto_motivo ? ' — ' + esc(p.desconto_motivo) : ''}</span><span>− R$ ${brl(descontoRs)}</span></div>` : ''}
+      <div class="mercado-item"><span>Receita total</span><span style="font-weight:700">R$ ${brl(total)}</span></div>
+      <div class="mercado-item"><span>Custo total (CMV)</span><span style="font-weight:700;color:var(--red)">− R$ ${brl(custo)}</span></div>
       <div class="mercado-item" style="background:var(--accent-light);border-radius:8px;padding:8px;margin-top:4px">
         <span style="font-weight:700">Lucro</span>
-        <span style="font-weight:700;color:${lucro >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${lucro.toFixed(2)}</span>
+        <span style="font-weight:700;color:${lucro >= 0 ? 'var(--green)' : 'var(--red)'}">R$ ${brl(lucro)}</span>
       </div>
       ${margem !== null ? `
         <div class="mercado-item" style="background:${selo.bg};border-radius:8px;padding:8px;margin-top:4px">
@@ -4840,7 +5018,7 @@ function verPedido(id) {
       ` : ''}
     </div>
 
-    ${p.obs ? `<div class="section-label">📝 Observações</div><p class="text-muted">${p.obs}</p>` : ''}
+    ${p.obs ? `<div class="section-label">📝 Observações</div><p class="text-muted">${esc(p.obs)}</p>` : ''}
   `;
   document.getElementById('modal-detalhe-pedido').classList.remove('hidden');
 }
@@ -4860,6 +5038,7 @@ function gerarOrcamento() {
     const qtd = parseInt(row.querySelector('.pir-qtd').value) || 1;
     const cobVal = parseFloat(row.querySelector('.pir-cobrado').value);
     const r   = DB.receitas.find(x => String(x.id) === id);
+    if (!r && id && cobVal > 0) total += cobVal * qtd; // receita removida do cadastro
     if (r) {
       const modoAtivo = row.querySelector('.pir-modo-btn.active')?.dataset.modo || 'aro';
       const fator = modoAtivo === 'peso'
@@ -4876,7 +5055,7 @@ function gerarOrcamento() {
     const insId  = row.querySelector('.pis-insumo').value;
     const qtd    = parseFloat(row.querySelector('.pis-qtd').value) || 0;
     const cobVal = parseFloat(row.querySelector('.pis-cobrado').value);
-    if (insId && qtd > 0 && !isNaN(cobVal) && cobVal > 0) {
+    if (insId && qtd > 0 && cobVal > 0) {
       total += cobVal;
     }
   });
@@ -4902,9 +5081,9 @@ function gerarOrcamento() {
     const valOrig = parseFloat(document.getElementById('ped-desconto-valor')?.value) || 0;
     const motivo = document.getElementById('ped-desconto-motivo')?.value.trim() || '';
     const labelDesc = tipo === 'percentual'
-      ? `${valOrig.toFixed(0)}% (-R$ ${descRs.toFixed(2)})`
-      : `R$ ${descRs.toFixed(2)}`;
-    linhasDesc.push(`💵 Subtotal: R$ ${subtotal.toFixed(2)}`);
+      ? `${formatarNumero(valOrig)}% (-R$ ${brl(descRs)})`
+      : `R$ ${brl(descRs)}`;
+    linhasDesc.push(`💵 Subtotal: R$ ${brl(subtotal)}`);
     linhasDesc.push(`💸 Desconto: ${labelDesc}${motivo ? ` — ${motivo}` : ''}`);
   }
 
@@ -4914,7 +5093,7 @@ function gerarOrcamento() {
     `Olá ${nome}! 🎂`,
     ``,
     ...linhasDesc,
-    `💰 *Total: R$ ${totalComDesc.toFixed(2)}*`,
+    `💰 *Total: R$ ${brl(totalComDesc)}*`,
     entrega ? `📅 Entrega: ${formatarData(entrega)}` : '',
     obs     ? `📝 ${obs}` : '',
     ``,
@@ -4926,22 +5105,39 @@ function gerarOrcamento() {
   document.getElementById('ped-orcamento-text').value = textoFinal;
 }
 
+async function copiarTexto(texto, okMsg) {
+  try { await navigator.clipboard.writeText(texto); toast(okMsg, 'success'); }
+  catch(e) { toast('Não foi possível copiar. Selecione o texto e copie manualmente.', 'error'); }
+}
+
 function copiarOrcamento() {
-  const text = document.getElementById('ped-orcamento-text').value;
-  navigator.clipboard.writeText(text);
-  toast('Orçamento copiado!', 'success');
+  if (!document.getElementById('ped-orcamento-text').value.trim()) gerarOrcamento();
+  copiarTexto(document.getElementById('ped-orcamento-text').value, 'Orçamento copiado!');
 }
 
 // ──────────────────────────────────────────
 //  CLIENTES (autocomplete + save)
 // ──────────────────────────────────────────
+// Cliente preenchido automaticamente. Se o nome mudar ("Ana" → "Ana Paula"), limpa o que veio dele.
+let _autoFill = null;
+const CAMPOS_AUTOFILL = { telefone: 'ped-telefone', preferencias: 'ped-preferencias', endereco: 'ped-endereco' };
+
 function autoFillCliente() {
   const val  = document.getElementById('ped-cliente').value.trim();
   const sug  = document.getElementById('cli-sugestoes');
 
+  if (_autoFill && _autoFill.nome.toLowerCase() !== val.toLowerCase()) {
+    Object.entries(CAMPOS_AUTOFILL).forEach(([campo, id]) => {
+      const el = document.getElementById(id);
+      if (_autoFill[campo] && el.value === _autoFill[campo]) el.value = '';
+    });
+    _autoFill = null;
+  }
+
   // Auto-fill se nome exato
   const exato = DB.clientes.find(c => c.nome.toLowerCase() === val.toLowerCase());
   if (exato) {
+    _autoFill = { ...exato };
     if (exato.telefone)     document.getElementById('ped-telefone').value     = exato.telefone;
     if (exato.preferencias) document.getElementById('ped-preferencias').value = exato.preferencias;
     if (exato.endereco)     document.getElementById('ped-endereco').value      = exato.endereco;
@@ -4961,8 +5157,8 @@ function autoFillCliente() {
         style="padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border);font-size:0.88rem"
         onmouseover="this.style.background='var(--bg2)'"
         onmouseout="this.style.background=''">
-        <div style="font-weight:600">${c.nome}</div>
-        <div style="font-size:0.75rem;color:var(--text3)">${c.telefone || ''}${c.preferencias ? ' · ' + c.preferencias : ''}</div>
+        <div style="font-weight:600">${esc(c.nome)}</div>
+        <div style="font-size:0.75rem;color:var(--text3)">${esc(c.telefone || '')}${c.preferencias ? ' · ' + esc(c.preferencias) : ''}</div>
       </div>`).join('');
   }
 }
@@ -4970,6 +5166,7 @@ function autoFillCliente() {
 function selecionarClientePedido(id) {
   const c = DB.clientes.find(x => String(x.id) === String(id));
   if (!c) return;
+  _autoFill = { ...c };
   document.getElementById('ped-cliente').value      = c.nome;
   if (c.telefone)     document.getElementById('ped-telefone').value     = c.telefone;
   if (c.preferencias) document.getElementById('ped-preferencias').value = c.preferencias;
@@ -4980,7 +5177,7 @@ function selecionarClientePedido(id) {
 
 function atualizarDatalistClientes() {
   const dl = document.getElementById('clientes-datalist');
-  if (dl) dl.innerHTML = DB.clientes.map(c => `<option value="${c.nome}">`).join('');
+  if (dl) dl.innerHTML = DB.clientes.map(c => `<option value="${esc(c.nome)}">`).join('');
 }
 
 // ──────────────────────────────────────────
@@ -5017,11 +5214,11 @@ function renderClientes(lista) {
     const totalGasto   = DB.pedidos.filter(p => (p.cliente_nome === c.nome || (c.telefone && p.cliente_telefone === c.telefone)) && p.pago).reduce((acc, p) => acc + calcularTotalPedido(p), 0);
     return `<div class="list-item" style="cursor:pointer" onclick="verCliente('${c.id}')">
       <div class="list-item-body">
-        <div class="list-item-name">${c.nome}</div>
-        <div class="list-item-sub">${c.telefone || 'Sem telefone'}${c.preferencias ? ' · ' + c.preferencias : ''}</div>
+        <div class="list-item-name">${esc(c.nome)}</div>
+        <div class="list-item-sub">${esc(c.telefone || 'Sem telefone')}${c.preferencias ? ' · ' + esc(c.preferencias) : ''}</div>
         <div style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap">
           <span class="badge badge-accent" style="font-size:0.68rem">${totalPedidos} pedido${totalPedidos !== 1 ? 's' : ''}</span>
-          ${totalGasto > 0 ? `<span class="badge badge-green" style="font-size:0.68rem">R$ ${totalGasto.toFixed(2)}</span>` : ''}
+          ${totalGasto > 0 ? `<span class="badge badge-green" style="font-size:0.68rem">R$ ${brl(totalGasto)}</span>` : ''}
         </div>
       </div>
       <div class="list-actions" onclick="event.stopPropagation()">
@@ -5040,8 +5237,8 @@ function verCliente(id) {
   document.getElementById('det-cli-title').textContent = c.nome;
   document.getElementById('det-cli-body').innerHTML = `
     <div style="margin-bottom:16px">
-      <div style="font-size:1.2rem;font-weight:700">${c.nome}</div>
-      ${c.telefone ? `<div class="text-muted" style="margin-top:2px">${c.telefone}</div>` : ''}
+      <div style="font-size:1.2rem;font-weight:700">${esc(c.nome)}</div>
+      ${c.telefone ? `<div class="text-muted" style="margin-top:2px">${esc(c.telefone)}</div>` : ''}
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
       <div class="stat-card" style="padding:12px">
@@ -5050,14 +5247,14 @@ function verCliente(id) {
       </div>
       <div class="stat-card" style="padding:12px">
         <div class="stat-label">Total gasto</div>
-        <div class="stat-value" style="font-size:1.1rem">R$ ${totalGasto.toFixed(2)}</div>
+        <div class="stat-value" style="font-size:1.1rem">R$ ${brl(totalGasto)}</div>
       </div>
     </div>
-    ${c.email ? `<div class="mercado-item"><span class="text-muted">Email</span><span>${c.email}</span></div>` : ''}
-    ${c.endereco ? `<div class="mercado-item"><span class="text-muted">Endereço</span><span style="text-align:right;max-width:60%">${c.endereco}</span></div>` : ''}
+    ${c.email ? `<div class="mercado-item"><span class="text-muted">Email</span><span>${esc(c.email)}</span></div>` : ''}
+    ${c.endereco ? `<div class="mercado-item"><span class="text-muted">Endereço</span><span style="text-align:right;max-width:60%">${esc(c.endereco)}</span></div>` : ''}
     ${c.aniversario ? `<div class="mercado-item"><span class="text-muted">Aniversário</span><span>${formatarData(c.aniversario)}</span></div>` : ''}
-    ${c.preferencias ? `<div class="mercado-item"><span class="text-muted">Preferências</span><span>${c.preferencias}</span></div>` : ''}
-    ${c.obs ? `<div style="margin-top:12px"><div class="section-label">Observações</div><p class="text-muted">${c.obs}</p></div>` : ''}
+    ${c.preferencias ? `<div class="mercado-item"><span class="text-muted">Preferências</span><span>${esc(c.preferencias)}</span></div>` : ''}
+    ${c.obs ? `<div style="margin-top:12px"><div class="section-label">Observações</div><p class="text-muted">${esc(c.obs)}</p></div>` : ''}
     ${pedidos.length > 0 ? `
     <div class="section-label" style="margin-top:14px">Últimos pedidos</div>
     ${pedidos.slice(0,5).map(p => `
@@ -5067,7 +5264,7 @@ function verCliente(id) {
           <div class="text-muted" style="font-size:0.78rem;margin-top:2px">${p.data_entrega ? formatarData(p.data_entrega) : '—'}</div>
         </div>
         <div style="text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px">
-          <div style="font-weight:700;color:var(--accent);white-space:nowrap;font-size:0.88rem">R$ ${calcularTotalPedido(p).toFixed(2)}</div>
+          <div style="font-weight:700;color:var(--accent);white-space:nowrap;font-size:0.88rem">R$ ${brl(calcularTotalPedido(p))}</div>
           ${p.pago ? '<span class="badge badge-green" style="font-size:0.65rem;white-space:nowrap">$ Recebido</span>' : '<span class="badge badge-red" style="font-size:0.65rem;white-space:nowrap">$ Pendente</span>'}
         </div>
       </div>`).join('')}` : ''}
@@ -5116,12 +5313,13 @@ async function salvarClienteModal() {
       try {
         const _r = await sbInsert('clientes', [payload]).then(r=>Array.isArray(r)?r[0]:r);
         const _row = Array.isArray(_r) ? _r[0] : _r;
-        if (_row && _row.id) payload.id = _row.id;
+        if (_row && _row.id) Object.assign(payload, _row);
       } catch(e) { toast('Erro: ' + e.message, 'error'); return; }
     } else { payload.id = Date.now(); }
     DB.clientes.push(payload);
   }
-  renderClientes();
+  DB.clientes.sort((a, b) => a.nome.localeCompare(b.nome));
+  filtrarClientes();
   atualizarDatalistClientes();
   fecharModal('modal-cliente');
   toast(editId ? 'Cliente atualizado!' : 'Cliente adicionado!', 'success');
@@ -5133,7 +5331,7 @@ async function deletarCliente(id) {
     try { await sbDelete('clientes', 'id=eq.'+id); } catch(e) { toast('Erro: ' + e.message, 'error'); return; }
   }
   DB.clientes = DB.clientes.filter(x => String(x.id) !== String(id));
-  renderClientes();
+  filtrarClientes();
   atualizarDatalistClientes();
   toast('Cliente removido.', 'success');
 }
@@ -5145,22 +5343,28 @@ async function salvarCliente(dados) {
   );
   if (ex) {
     if (dados.preferencias) ex.preferencias = dados.preferencias;
+    if (dados.telefone && !ex.telefone) ex.telefone = dados.telefone;
+    if (dados.endereco && !ex.endereco) ex.endereco = dados.endereco;
     if (supabase) {
-      try { await sbUpdate('clientes', 'id=eq.'+ex.id, { nome: ex.nome, telefone: ex.telefone, preferencias: ex.preferencias }); } catch(e) { console.warn('Erro ao atualizar cliente:', e.message); }
+      try { await sbUpdate('clientes', 'id=eq.'+ex.id, { nome: ex.nome, telefone: ex.telefone, preferencias: ex.preferencias, ...(dados.endereco ? { endereco: ex.endereco } : {}) }); } catch(e) { console.warn('Erro ao atualizar cliente:', e.message); }
     }
   } else {
-    const nc = { nome: dados.nome, telefone: dados.telefone || null, preferencias: dados.preferencias || null };
+    const nc = { nome: dados.nome, telefone: dados.telefone || null, preferencias: dados.preferencias || null, endereco: dados.endereco || null };
     if (supabase) {
       try {
-        const _r = await sbInsert('clientes', [nc]).then(r=>Array.isArray(r)?r[0]:r);
+        const _r = await sbInsert('clientes', [nc])
+          .catch(() => { const { endereco, ...basico } = nc; return sbInsert('clientes', [basico]); }) // banco antigo sem a coluna endereco
+          .then(r=>Array.isArray(r)?r[0]:r);
         const _row = Array.isArray(_r) ? _r[0] : _r;
-        if (_row && _row.id) nc.id = _row.id;
+        if (_row && _row.id) Object.assign(nc, _row);
       } catch(e) { console.warn('Erro ao salvar cliente:', e.message); return; }
     } else {
       nc.id = Date.now();
     }
     DB.clientes.push(nc);
+    DB.clientes.sort((a, b) => a.nome.localeCompare(b.nome));
   }
+  filtrarClientes();
   atualizarDatalistClientes();
 }
 
@@ -5194,23 +5398,24 @@ function filtrarEstoque(tipo) {
 function calcularEstoqueReceita(receitaId) {
   const r = DB.receitas.find(x => String(x.id) === String(receitaId));
   if (!r) return null;
-  const rendimento = r.rendimento || 1;
+  const rendimento = rendimentoBase(r);
+  const porPeso    = (r.rendimento_unidade || 'un') !== 'un';
 
-  let totalVendido = 0;
+  let totalVendido = 0; // em unidades, ou em g/kg nas receitas por peso
   (DB.pedidos || []).forEach(p => {
     if (p.status !== 'efetuado') return;
     (p.itens || []).forEach(i => {
       if (String(i.receita_id) === String(receitaId)) {
-        totalVendido += (i.quantidade || 0);
+        totalVendido += porPeso ? lotesConsumidos(i, r) * rendimento : (i.quantidade || 0);
       }
     });
   });
 
-  const lotes          = totalVendido > 0 ? Math.ceil(totalVendido / rendimento) : 0;
+  const lotes          = totalVendido > 0 ? Math.ceil(+(totalVendido / rendimento).toFixed(6)) : 0;
   const totalProduzido = lotes * rendimento;
-  const emEstoque      = totalProduzido - totalVendido;
+  const emEstoque      = +(totalProduzido - totalVendido).toFixed(4);
 
-  return { totalVendido, lotes, totalProduzido, emEstoque, rendimento };
+  return { totalVendido, lotes, totalProduzido, emEstoque, rendimento, unidade: porPeso ? r.rendimento_unidade : 'un' };
 }
 
 function renderEstoque() {
@@ -5260,8 +5465,7 @@ function renderEstoque() {
 
     el.innerHTML = receitasComEstoque.map(r => {
       const calc          = calcularEstoqueReceita(r.id);
-      const custoTotal    = calcularCustoReceita(r);
-      const custoUnitario = custoTotal / (r.rendimento || 1);
+      const custoUnitario = calcularCustoUnitario(r); // lote inteiro nas receitas por peso
       const precoVenda    = precoUnitarioReceita(r);
       const margem        = calcularMargem(precoVenda, custoUnitario);
       const selo          = selomargem(margem);
@@ -5271,17 +5475,17 @@ function renderEstoque() {
 
       return `<div class="est-row" onclick="verReceita('${r.id}')" style="cursor:pointer">
         <div class="est-info">
-          <div class="est-name">${CAT_ICONS[r.categoria] || '🍰'} ${r.nome}</div>
+          <div class="est-name">${iconeCategoria(r.categoria)} ${esc(r.nome)}</div>
           <div class="est-qty" style="font-size:0.75rem">
-            Produzido: ${calc.totalProduzido} (${calc.lotes} lote${calc.lotes !== 1 ? 's' : ''} de ${calc.rendimento}) ·
-            Vendido: ${calc.totalVendido}
+            Produzido: ${formatarNumero(calc.totalProduzido)} ${calc.unidade} (${calc.lotes} lote${calc.lotes !== 1 ? 's' : ''} de ${formatarNumero(calc.rendimento)}) ·
+            Vendido: ${formatarNumero(calc.totalVendido)} ${calc.unidade}
           </div>
           <div class="est-qty" style="font-size:0.72rem;color:var(--text3);margin-top:2px">
-            Custo/un: R$ ${custoUnitario.toFixed(2)}${precoVenda > 0 ? ` · Venda: R$ ${precoVenda.toFixed(2)}` : ''}
+            ${calc.unidade === 'un' ? 'Custo/un' : 'Custo/lote'}: R$ ${brl(custoUnitario)}${precoVenda > 0 ? ` · Venda: R$ ${brl(precoVenda)}` : ''}
           </div>
         </div>
         <div style="text-align:right">
-          <div style="font-weight:800;font-size:1.1rem;color:${cor}">${calc.emEstoque}</div>
+          <div style="font-weight:800;font-size:1.1rem;color:${cor}">${formatarNumero(calc.emEstoque)}${calc.unidade === 'un' ? '' : ' ' + calc.unidade}</div>
           <div style="font-size:0.7rem;color:var(--text3);margin-top:-2px">em estoque</div>
           ${margem !== null ? `<span class="badge" style="background:${selo.bg};color:${selo.cor};margin-top:4px;font-size:0.65rem">${selo.icon} ${(margem*100).toFixed(0)}%</span>` : ''}
         </div>
@@ -5357,8 +5561,8 @@ function renderEstoque() {
 
     return `<div class="est-row${critico ? ' critico' : ''}">
       <div class="est-info">
-        <div class="est-name">${item?.nome || '<span style="color:var(--text3);font-style:italic">(item removido)</span>'}</div>
-        <div class="est-qty">${e.quantidade} ${item?.unidade || ''} · mín: ${e.minimo ?? '—'}</div>
+        <div class="est-name">${item ? esc(item.nome) : '<span style="color:var(--text3);font-style:italic">(item removido)</span>'}</div>
+        <div class="est-qty">${formatarNumero(+e.quantidade || 0)} ${item?.unidade || ''} · mín: ${e.minimo ?? '—'}</div>
         ${validadeHtml}
       </div>
       ${badge}
@@ -5377,7 +5581,7 @@ function carregarOpcoesEstoque() {
   const tipo  = document.getElementById('est-tipo').value;
   const lista = tipo === 'ingrediente' ? DB.ingredientes : DB.insumos;
   document.getElementById('est-item').innerHTML =
-    lista.map(i => `<option value="${i.id}">${i.nome}</option>`).join('');
+    lista.map(i => `<option value="${i.id}">${esc(i.nome)}</option>`).join('');
   atualizarUnidadeEstoque();
 }
 
@@ -5395,6 +5599,8 @@ function abrirModalEstoque() {
   document.getElementById('est-minimo').value     = '';
   document.getElementById('est-validade').value   = '';
   delete document.getElementById('est-item').dataset.editId;
+  document.getElementById('est-modal-title').textContent = 'Adicionar ao Estoque';
+  if (currentEstoqueTab !== 'receita') document.getElementById('est-tipo').value = currentEstoqueTab;
   carregarOpcoesEstoque();
   document.getElementById('modal-estoque').classList.remove('hidden');
 }
@@ -5402,6 +5608,7 @@ function abrirModalEstoque() {
 function ajustarEstoque(id) {
   const e = DB.estoque.find(x => String(x.id) === String(id));
   if (!e) return;
+  document.getElementById('est-modal-title').textContent = 'Editar Estoque';
   document.getElementById('est-tipo').value      = e.tipo;
   carregarOpcoesEstoque();
   document.getElementById('est-item').value      = e.item_id;
@@ -5423,7 +5630,7 @@ async function salvarEstoque() {
   const min    = parseFloat(document.getElementById('est-minimo').value) || null;
   const editId = document.getElementById('est-item').dataset.editId;
 
-  if (!itemId || isNaN(qtd)) { toast('Preencha todos os campos!', 'error'); return; }
+  if (!itemId || !(qtd >= 0)) { toast('Informe o item e uma quantidade válida!', 'error'); return; }
 
   const validade = document.getElementById('est-validade').value || null;
   const payload = { tipo, item_id: itemId, quantidade: qtd, minimo: min, data_validade: validade };
@@ -5447,7 +5654,7 @@ async function salvarEstoque() {
       try {
         const _r = await sbInsert('estoque', [payload]).then(r=>Array.isArray(r)?r[0]:r);
         const _row = Array.isArray(_r) ? _r[0] : _r;
-        if (_row && _row.id) payload.id = _row.id;
+        if (_row && _row.id) Object.assign(payload, _row);
       } catch(e) { toast('Erro ao salvar estoque: ' + e.message, 'error'); return; }
     } else {
       payload.id = Date.now();
@@ -5465,55 +5672,78 @@ async function deletarEstoque(id) {
   if (supabase) await sbDelete('estoque', 'id=eq.'+id);
   DB.estoque = DB.estoque.filter(x => String(x.id) !== String(id));
   renderEstoque();
+  atualizarDashboard();
   toast('Removido do estoque.', 'success');
 }
 
 // ──────────────────────────────────────────
-//  ESTOQUE — DESCONTAR AO CONFIRMAR PEDIDO
-//  Regra: ingredientes da receita são pelo lote inteiro (rendimento).
-//  Consumo por unidade vendida = qtd_receita / rendimento
-// ─────────���────────────────────────────────
-function descontarEstoquePedido(pedido) {
+//  ESTOQUE — BAIXA AO EFETUAR PEDIDO
+//  O que foi baixado fica anotado no próprio pedido, dentro de custo_snapshot:
+//    { tipo: 'baixa_estoque', itens: [{ tipo, item_id, qtd, baixado }] }
+//  Assim editar, voltar pra orçamento ou cancelar devolve exatamente o que saiu,
+//  e o Mercado sabe quanto ainda falta comprar (qtd − baixado).
+// ──────────────────────────────────────────
+function consumoPedido(pedido) {
+  const cons = {};
+  const add = (tipo, item_id, qtd) => {
+    const k = tipo + '_' + item_id;
+    if (!cons[k]) cons[k] = { tipo, item_id: String(item_id), qtd: 0 };
+    cons[k].qtd += qtd;
+  };
   (pedido.itens || []).forEach(item => {
     const r = DB.receitas.find(x => String(x.id) === String(item.receita_id));
     if (!r) return;
-    const qtdVendida = item.quantidade || 1;
-    const rendimento = r.rendimento || 1;
-    const fator      = fatorAro((item.aro !== null && item.aro !== undefined) ? item.aro : null);
-
-    (r.ingredientes || []).forEach(ing => {
-      const est = DB.estoque.find(e =>
-        String(e.item_id) === String(ing.id) && e.tipo === 'ingrediente'
-      );
-      if (est) {
-        const consumo = (ing.quantidade || 0) / rendimento * qtdVendida * fator;
-        est.quantidade = Math.max(0, est.quantidade - consumo);
-      }
-    });
+    const lotes = lotesConsumidos(item, r);
+    (r.ingredientes || []).forEach(ing => add('ingrediente', ing.id, (ing.quantidade || 0) * lotes));
   });
+  (pedido.insumos_pedido    || []).forEach(i => add('insumo',      i.insumo_id,      i.quantidade || 0));
+  (pedido.adicionais_pedido || []).forEach(i => add('ingrediente', i.ingrediente_id, i.quantidade || 0));
+  return Object.values(cons).map(c => ({ ...c, qtd: +c.qtd.toFixed(4) }));
+}
 
-  // Insumos do pedido (escolhidos manualmente — não escalam pelo aro)
-  (pedido.insumos_pedido || []).forEach(ip => {
-    const est = DB.estoque.find(e =>
-      String(e.item_id) === String(ip.insumo_id) && e.tipo === 'insumo'
-    );
-    if (est) {
-      const consumo = ip.quantidade || 0;
-      est.quantidade = Math.max(0, est.quantidade - consumo);
-    }
+function registroBaixa(pedido) {
+  return (pedido?.custo_snapshot || []).find(x => x.tipo === 'baixa_estoque') || null;
+}
+
+// Não altera nada: devolve o registro a anotar no pedido e as novas quantidades do estoque
+function planejarBaixaEstoque(pedido, anterior) {
+  const regAntigo = anterior?.status === 'efetuado' ? registroBaixa(anterior) : null;
+  const efetuado  = pedido.status === 'efetuado';
+  // Pedido efetuado antes desta função existir: não mexe no estoque retroativamente
+  if (efetuado && anterior?.status === 'efetuado' && !regAntigo) return { registro: null, novas: new Map() };
+
+  const consumo = efetuado ? consumoPedido(pedido) : [];
+  // Nada mudou no consumo (ex: só marcou como pago): mantém a baixa como está
+  if (efetuado && regAntigo) {
+    const chave = l => JSON.stringify(l.map(x => [x.tipo, String(x.item_id), x.qtd]).sort());
+    if (chave(consumo) === chave(regAntigo.itens)) return { registro: regAntigo, novas: new Map() };
+  }
+
+  const novas = new Map(); // item do estoque → nova quantidade
+  const acha  = c => DB.estoque.find(e => e.tipo === c.tipo && String(e.item_id) === String(c.item_id));
+  const atual = e => novas.has(e) ? novas.get(e) : (+e.quantidade || 0);
+  (regAntigo?.itens || []).forEach(c => {
+    const est = acha(c);
+    if (est && c.baixado) novas.set(est, +(atual(est) + c.baixado).toFixed(4));
   });
-
-  // Adicionais do pedido (ingredientes escolhidos manualmente — não escalam pelo aro)
-  (pedido.adicionais_pedido || []).forEach(ap => {
-    const est = DB.estoque.find(e =>
-      String(e.item_id) === String(ap.ingrediente_id) && e.tipo === 'ingrediente'
-    );
-    if (est) {
-      const consumo = ap.quantidade || 0;
-      est.quantidade = Math.max(0, est.quantidade - consumo);
-    }
+  const itens = consumo.map(c => {
+    const est = acha(c);
+    const baixado = est ? +Math.min(atual(est), c.qtd).toFixed(4) : 0;
+    if (baixado) novas.set(est, +(atual(est) - baixado).toFixed(4));
+    return { ...c, baixado };
   });
+  return { registro: efetuado ? { tipo: 'baixa_estoque', itens } : null, novas };
+}
 
+async function aplicarBaixaEstoque({ novas }) {
+  const mudou = [...novas].filter(([est, qtd]) => est.quantidade !== qtd);
+  if (mudou.length === 0) return;
+  const res = await Promise.allSettled(mudou.map(async ([est, quantidade]) => {
+    if (supabase) await sbUpdate('estoque', 'id=eq.' + est.id, { quantidade });
+    est.quantidade = quantidade;
+  }));
+  const falhas = res.filter(r => r.status === 'rejected').length;
+  if (falhas) toast(`${falhas} item(s) do estoque não foram atualizados — confira o estoque.`, 'error');
   renderEstoque();
   verificarEstoqueCritico();
 }
@@ -5539,32 +5769,20 @@ function verificarEstoqueCritico() {
 //  MERCADO
 // ──────────────────────────────────────────
 function gerarListaMercado() {
-  const pedEfetuados = DB.pedidos.filter(p => p.status === 'efetuado');
-  const pedOrcamentos = DB.pedidos.filter(p => p.status === 'orcamento');
+  // Só entregas de hoje em diante — pedido já entregue não precisa de compra
+  const aberto = p => !p.data_entrega || p.data_entrega >= hojeISO();
+  const pedEfetuados  = DB.pedidos.filter(p => p.status === 'efetuado'  && aberto(p));
+  const pedOrcamentos = DB.pedidos.filter(p => p.status === 'orcamento' && aberto(p));
 
   function calcularNecessidades(pedidos) {
     const nec = {};
     pedidos.forEach(pedido => {
-      (pedido.itens || []).forEach(item => {
-        const r = DB.receitas.find(x => String(x.id) === String(item.receita_id));
-        if (!r) return;
-        const qtdVendida = item.quantidade || 1;
-        const rendimento = r.rendimento || 1;
-        const fator      = fatorAro((item.aro !== null && item.aro !== undefined) ? item.aro : null);
-        (r.ingredientes || []).forEach(ing => {
-          const k = 'ing_' + ing.id;
-          nec[k] = (nec[k] || 0) + (ing.quantidade || 0) / rendimento * qtdVendida * fator;
-        });
-      });
-      // Insumos do pedido (escolhidos manualmente)
-      (pedido.insumos_pedido || []).forEach(ip => {
-        const k = 'ins_' + ip.insumo_id;
-        nec[k] = (nec[k] || 0) + (ip.quantidade || 0);
-      });
-      // Adicionais do pedido (ingredientes escolhidos manualmente)
-      (pedido.adicionais_pedido || []).forEach(ap => {
-        const k = 'ing_' + ap.ingrediente_id;
-        nec[k] = (nec[k] || 0) + (ap.quantidade || 0);
+      const reg = pedido.status === 'efetuado' ? registroBaixa(pedido) : null;
+      (reg ? reg.itens : consumoPedido(pedido)).forEach(c => {
+        const falta = c.qtd - (c.baixado || 0); // o que já saiu do estoque não entra de novo
+        if (falta <= 0.0001) return;
+        const k = (c.tipo === 'ingrediente' ? 'ing_' : 'ins_') + c.item_id;
+        nec[k] = (nec[k] || 0) + falta;
       });
     });
     return nec;
@@ -5583,7 +5801,7 @@ function gerarListaMercado() {
       const est     = DB.estoque.find(e => String(e.item_id) === itemId && e.tipo === tipo);
       const emEstoque = est?.quantidade || 0;
       const comprar   = Math.max(0, qtdNecessaria - emEstoque);
-      if (comprar <= 0) return null;
+      if (comprar <= 0.0001) return null;
       const fmt = n => Number.isInteger(n) ? n : parseFloat(n.toFixed(2));
       if (!item) return null; // ignora itens cujo ingrediente/insumo foi removido
       return { nome: item.nome, unidade: item.unidade || '', qtdNecessaria: fmt(qtdNecessaria), emEstoque: fmt(emEstoque), comprar: fmt(comprar) };
@@ -5592,14 +5810,14 @@ function gerarListaMercado() {
     if (itens.length === 0) {
       container.innerHTML = `<div class="empty-state" style="padding:16px">
         <div class="empty-state-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg></div>
-        <div class="empty-state-text">Estoque suficiente para todos os pedidos!</div>
+        <div class="empty-state-text">Nada para comprar!</div>
       </div>`;
       return;
     }
 
     container.innerHTML = itens.map(i => `
       <div class="mercado-item">
-        <span style="font-weight:600">${i.nome}</span>
+        <span style="font-weight:600">${esc(i.nome)}</span>
         <div style="text-align:right">
           <div class="mercado-comprar">Comprar: ${i.comprar} ${i.unidade}</div>
           <div class="mercado-detail">Precisa ${i.qtdNecessaria} · Tem ${i.emEstoque}</div>
@@ -5610,7 +5828,6 @@ function gerarListaMercado() {
 
   renderNecessidades(calcularNecessidades(pedEfetuados),  'mercado-efetuados');
   renderNecessidades(calcularNecessidades(pedOrcamentos), 'mercado-orcamentos');
-  toast('Lista atualizada!', 'success');
 }
 
 // ──────────────────────────────────────────
@@ -5707,25 +5924,25 @@ function atualizarDashboard() {
 
   const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   // Card topo "Entradas / pedidos pagos" mostra só o RECEBIDO (efetuados+pagos)
-  setEl('dash-entradas',       'R$ ' + recebido.toFixed(2));
+  setEl('dash-entradas',       'R$ ' + brl(recebido));
   setEl('dash-pedidos-count',  pedidosPeriodo.length);
   setEl('dash-orcamentos',     orcamentos.length);
 
   // CMV
-  setEl('dash-cmv-entradas', 'R$ ' + entradas.toFixed(2));
-  setEl('dash-cmv-valor',    '− R$ ' + cmv.toFixed(2));
-  setEl('dash-lucro',        'R$ ' + lucro.toFixed(2));
+  setEl('dash-cmv-entradas', 'R$ ' + brl(entradas));
+  setEl('dash-cmv-valor',    '− R$ ' + brl(cmv));
+  setEl('dash-lucro',        'R$ ' + brl(lucro));
 
   // Fluxo de caixa
-  setEl('dash-recebido',  'R$ ' + recebido.toFixed(2));
-  setEl('dash-a-receber', 'R$ ' + aReceber.toFixed(2));
+  setEl('dash-recebido',  'R$ ' + brl(recebido));
+  setEl('dash-a-receber', 'R$ ' + brl(aReceber));
 
   // Detalhe de "A receber" — lista clientes pendentes
   const detalhe = document.getElementById('dash-areceber-detalhe');
   if (detalhe) {
     if (efetuadosPendentes.length > 0) {
       const nomes = efetuadosPendentes
-        .map(p => `${p.cliente_nome} (R$ ${calcularTotalPedido(p).toFixed(2)})`)
+        .map(p => `${p.cliente_nome} (R$ ${brl(calcularTotalPedido(p))})`)
         .join(' · ');
       detalhe.style.display = 'block';
       detalhe.textContent   = `Pendente: ${nomes}`;
@@ -5737,15 +5954,17 @@ function atualizarDashboard() {
   const margemBox = document.getElementById('dash-margem-box');
   const margemEl  = document.getElementById('dash-margem');
   if (margem !== null) {
-    const m = parseFloat(margem);
-    const cor = m >= 40 ? 'var(--green)' : m >= 20 ? 'var(--yellow)' : 'var(--red)';
-    const bg  = m >= 40 ? 'var(--green-light)' : m >= 20 ? 'var(--yellow-light)' : 'var(--red-light)';
-    margemEl.textContent  = margem + '%';
+    // Mesma régua dos pedidos e receitas (selomargem)
+    const { label, cor, bg, icon } = selomargem(lucro / entradas);
+    margemEl.textContent  = `${icon} ${brl(margem, 1)}% · ${label}`;
     margemEl.style.color  = cor;
     margemBox.style.background = bg;
     margemBox.querySelector('span').style.color = cor;
   } else {
     margemEl.textContent = '—';
+    margemEl.style.color = 'var(--text3)';
+    margemBox.style.background = 'var(--bg2)';
+    margemBox.querySelector('span').style.color = 'var(--text3)';
   }
 
   // Título da lista
@@ -5762,8 +5981,8 @@ function atualizarDashboard() {
           ? DB.ingredientes.find(x => String(x.id) === String(e.item_id))
           : DB.insumos.find(x => String(x.id) === String(e.item_id));
         const dataVal = new Date(e.data_validade + 'T00:00:00');
-        const diasRestantes = Math.ceil((dataVal - new Date()) / (1000 * 60 * 60 * 24));
-        return { nome: item?.nome || e.item_id, dataVal, diasRestantes, data_validade: e.data_validade };
+        const diasRestantes = Math.round((dataVal - new Date(hojeISO() + 'T00:00:00')) / (1000 * 60 * 60 * 24));
+        return { nome: item?.nome || '(item removido)', dataVal, diasRestantes, data_validade: e.data_validade };
       })
       .filter(v => v.diasRestantes <= 30)
       .sort((a, b) => a.dataVal - b.dataVal)
@@ -5776,10 +5995,10 @@ function atualizarDashboard() {
         const cor = v.diasRestantes <= 3 ? 'var(--red)' : v.diasRestantes <= 7 ? 'var(--yellow)' : 'var(--text2)';
         const bg  = v.diasRestantes <= 3 ? 'var(--red-light)' : v.diasRestantes <= 7 ? 'var(--yellow-light)' : 'transparent';
         return `<div class="mercado-item" style="background:${bg};border-radius:8px;padding:6px 8px;margin-bottom:4px">
-          <span style="font-weight:600;font-size:0.88rem">${v.nome}</span>
+          <span style="font-weight:600;font-size:0.88rem">${esc(v.nome)}</span>
           <div style="text-align:right">
             <div style="font-size:0.82rem;font-weight:700;color:${cor}">${formatarData(v.data_validade)}</div>
-            <div style="font-size:0.72rem;color:${cor}">${v.diasRestantes <= 0 ? 'Vencido!' : v.diasRestantes === 1 ? 'amanhã' : `${v.diasRestantes} dias`}</div>
+            <div style="font-size:0.72rem;color:${cor}">${v.diasRestantes < 0 ? 'Vencido!' : v.diasRestantes === 0 ? 'vence hoje' : v.diasRestantes === 1 ? 'amanhã' : `${v.diasRestantes} dias`}</div>
           </div>
         </div>`;
       }).join('');
@@ -5799,14 +6018,14 @@ function atualizarDashboard() {
   lista.innerHTML = pedidosPeriodo.map(p => `
     <div class="mercado-item">
       <div style="min-width:0">
-        <div style="font-weight:700;font-size:0.9rem">${p.cliente_nome}
+        <div style="font-weight:700;font-size:0.9rem">${esc(p.cliente_nome)}
           <span class="ped-id" style="margin-left:6px">#${p.numero_pedido}</span>
         </div>
         <div style="font-size:0.78rem;color:var(--text3);margin-top:2px">${formatarItensPedido(p)}</div>
         ${p.data_entrega ? `<div style="font-size:0.75rem;color:var(--text3)">📅 ${formatarData(p.data_entrega)}</div>` : ''}
       </div>
       <div style="text-align:right;flex-shrink:0;margin-left:8px">
-        <div style="font-weight:700;color:var(--accent)">R$ ${calcularTotalPedido(p).toFixed(2)}</div>
+        <div style="font-weight:700;color:var(--accent)">R$ ${brl(calcularTotalPedido(p))}</div>
         ${p.status === 'efetuado'
           ? '<span class="badge badge-green" style="font-size:0.65rem;margin-top:3px">✅</span>'
           : '<span class="badge badge-yellow" style="font-size:0.65rem;margin-top:3px">📋</span>'}
@@ -5827,6 +6046,7 @@ function salvarConfig() {
   const url = document.getElementById('cfg-url').value.trim();
   const key = document.getElementById('cfg-key').value.trim();
   if (!url || !key) { toast('Preencha a URL e a Anon Key!', 'error'); return; }
+  if (url !== localStorage.getItem(SUPA_URL_KEY)) localStorage.removeItem('doceria_cache_db'); // outro projeto
   localStorage.setItem(SUPA_URL_KEY, url);
   localStorage.setItem(SUPA_KEY_KEY, key);
   toast('Salvando e conectando...', 'success');
@@ -5853,11 +6073,13 @@ async function limparConfig() {
   if (!(await confirmDialog('Tem certeza que deseja remover a configuração do Supabase?<br><br>O app voltará a usar dados locais.', 'Remover configuração'))) return;
   localStorage.removeItem(SUPA_URL_KEY);
   localStorage.removeItem(SUPA_KEY_KEY);
+  localStorage.removeItem('doceria_cache_db');
   supabase = null;
   SUPA_URL = ''; SUPA_KEY = '';
   setSupabaseStatus(false);
   document.getElementById('cfg-url').value = '';
   document.getElementById('cfg-key').value = '';
+  carregarCopiaLocal();
   toast('Configuração removida.', 'success');
 }
 
@@ -5981,6 +6203,16 @@ create table if not exists clientes (
 create index if not exists idx_clientes_nome     on clientes (nome);
 create index if not exists idx_clientes_telefone on clientes (telefone);
 
+-- ─── COLUNAS ADICIONADAS DEPOIS (seguro rodar de novo) ──
+alter table pedidos  add column if not exists desconto_tipo           text;
+alter table pedidos  add column if not exists desconto_valor_original numeric;
+alter table pedidos  add column if not exists desconto_motivo         text;
+alter table estoque  add column if not exists data_validade date;
+alter table clientes add column if not exists email       text;
+alter table clientes add column if not exists endereco    text;
+alter table clientes add column if not exists aniversario date;
+alter table clientes add column if not exists obs         text;
+
 -- ─── TRIGGER: updated_at automático ─────────────────────
 create or replace function set_updated_at()
 returns trigger language plpgsql as $$
@@ -5995,6 +6227,7 @@ begin
   foreach t in array array[
     'ingredientes','insumos','receitas','pedidos','estoque','clientes'
   ] loop
+    execute format('drop trigger if exists trg_%s_updated_at on %s', t, t);
     execute format(
       'create trigger trg_%s_updated_at
        before update on %s
@@ -6021,6 +6254,7 @@ begin
     'ingredientes','insumos','categorias','receitas',
     'pedidos','estoque','clientes'
   ] loop
+    execute format('drop policy if exists "acesso_total" on %s', t);
     execute format(
       'create policy "acesso_total" on %s for all using (true) with check (true)',
       t
@@ -6034,8 +6268,7 @@ const _sqlEl = document.getElementById('sql-block');
 if (_sqlEl) _sqlEl.textContent = SQL_CRIAR_TABELAS;
 
 function copiarSQL() {
-  navigator.clipboard.writeText(SQL_CRIAR_TABELAS);
-  toast('SQL copiado!', 'success');
+  copiarTexto(SQL_CRIAR_TABELAS, 'SQL copiado!');
 }
 
 // ──────────────────────────────────────────
@@ -6047,7 +6280,7 @@ function copiarSQL() {
 // ──────────────────────────────────────────
 function formatarTelefone(input) {
   let v = input.value.replace(/\D/g, '').slice(0, 11);
-  if (v.length <= 2) v = v.replace(/^(\d{0,2})/, '($1');
+  if (v.length <= 2) v = v ? '(' + v : ''; // vazio fica vazio (antes sobrava um "(")
   else if (v.length <= 6) v = v.replace(/^(\d{2})(\d{0,4})/, '($1) $2');
   else if (v.length <= 10) v = v.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
   else v = v.replace(/^(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
@@ -6071,6 +6304,27 @@ function syncNavHeight() {
   if (nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
 }
 
+// Toda gravação passa por aqui: ignora toque duplo no botão, exige conexão
+// (antes, offline, dizia "salvo" e o dado sumia) e atualiza a cópia local.
+['adicionarCategoria','removerCategoria','salvarIngrediente','deletarIngrediente','salvarInsumo','deletarInsumo',
+ 'salvarReceita','deletarReceita','salvarPedido','deletarPedido','salvarClienteModal','deletarCliente',
+ 'salvarEstoque','deletarEstoque'].forEach(nome => {
+  const original = window[nome];
+  let ocupado = false;
+  window[nome] = async (...args) => {
+    if (ocupado) return;
+    ocupado = true;
+    try {
+      if (!(await garantirConexao())) { toast('Nada foi salvo: sem conexão. Tente de novo quando a internet voltar.', 'error'); return; }
+      await original(...args);
+      salvarCopiaLocal();
+    } catch(e) {
+      console.error(nome, e);
+      toast('Erro: ' + e.message, 'error');
+    } finally { ocupado = false; }
+  };
+});
+
 window.addEventListener('DOMContentLoaded', () => {
   syncNavHeight();
   window.addEventListener('resize', syncNavHeight);
@@ -6083,7 +6337,9 @@ window.addEventListener('DOMContentLoaded', () => {
   let lastTouchEnd = 0;
   document.addEventListener('touchend', e => {
     const now = Date.now();
-    if (now - lastTouchEnd <= 350) e.preventDefault();
+    // Em botões/campos não bloqueia, senão o 2º toque rápido se perde
+    const interativo = e.target.closest && e.target.closest('button,input,select,textarea,a,label,[onclick]');
+    if (now - lastTouchEnd <= 350 && !interativo) e.preventDefault();
     lastTouchEnd = now;
   }, { passive: false });
   // Bloqueia ctrl+wheel zoom no desktop (caso aceda via PC)
@@ -6107,10 +6363,9 @@ window.addEventListener('DOMContentLoaded', () => {
   const elVersao = document.getElementById('cfg-versao');
   if (elVersao) elVersao.textContent = `v${APP_VERSION.numero} — ${APP_VERSION.data}`;
 
-  // Tenta conectar ao Supabase; se não tiver config, carrega do localStorage
-  initSupabase().then(() => {
-    if (!supabase) carregarTudo();
-  });
+  carregarCopiaLocal(); // abre na hora com a última cópia; a conexão atualiza em seguida
+  initSupabase();
+  window.addEventListener('online', () => { if (!supabase && !modoLocal()) initSupabase(); });
 });
 
 </script>
